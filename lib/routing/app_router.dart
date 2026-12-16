@@ -33,7 +33,6 @@ import 'package:oven/widgets/requests_page_widgets/edit_managers_request/delete_
 import 'package:oven/widgets/requests_page_widgets/edit_managers_request/edit_managers/manager_branches_assignment.dart';
 import 'package:oven/widgets/requests_page_widgets/edit_managers_request/reset_manager_request/reset_managers_list_requset.dart';
 import 'package:oven/widgets/requests_page_widgets/request_new_branch/myself_form_widgets/myself_form.dart';
-import 'package:oven/widgets/requests_page_widgets/request_new_branch/myself_form_widgets/myself_form_location_adress_inputs.dart';
 import 'package:oven/widgets/requests_page_widgets/request_new_branch/new_branch_request_container.dart';
 import 'package:oven/widgets/requests_page_widgets/request_new_branch/other_person_widgets/other_person_link_generator_button.dart';
 import 'package:oven/widgets/signup_page_widgets/manager_location_fourth_page_widgets/manager_location_forth_page_container.dart';

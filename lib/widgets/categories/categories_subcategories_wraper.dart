@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:oven/pages/products_page.dart';
 import 'package:oven/providers/categories_provider/main_categories_provider/main_categories_provider.dart';
 import 'package:oven/providers/categories_provider/selected_category_provider.dart';
 import 'package:oven/providers/categories_provider/sub_categories_provider.dart';

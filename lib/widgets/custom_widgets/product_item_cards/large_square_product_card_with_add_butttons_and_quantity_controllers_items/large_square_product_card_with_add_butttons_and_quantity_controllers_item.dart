@@ -5,7 +5,6 @@ import 'package:oven/widgets/custom_widgets/add_to_cart_buttons/square_card_butt
 import 'package:oven/widgets/home_page_widgets/home_page_favorites/star_favorite_item.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:go_router/go_router.dart';
-import 'dart:math';
 
 import 'package:oven/widgets/products_page_widgets/helpers/products_dummy_data.dart';
 

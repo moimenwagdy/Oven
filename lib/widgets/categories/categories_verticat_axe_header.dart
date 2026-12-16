@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:oven/pages/products_page.dart';
 import 'package:oven/utils/constants/percentages_of_screen_heights.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 

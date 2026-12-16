@@ -58,7 +58,7 @@ class TomorrowOrdersHomePageCard extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           spacing: 10,
                           children: [
-                            ...tomorrowsOrders!.map(
+                            ...tomorrowsOrders.map(
                               (ele) => GestureDetector(
                                 onTap: () {
                                   ref

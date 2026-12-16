@@ -1,5 +1,3 @@
-import 'package:oven/models/delivery_location_info.dart';
-import 'package:oven/models/temporary_locations.dart';
 import 'package:oven/providers/authentication_provider/auth.dart';
 import 'package:oven/providers/create_new_branch_request_provider/new_branch_request_form_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -47,13 +45,13 @@ class NewBranchRequestFormNotifier extends _$NewBranchRequestFormNotifier {
   /// step handled by ManagerLocationNotifier.
   Future<bool> submit() async {
     // Read everything needed before the await.
-    final picked = state.location;
-    final branchLocation = DeliveryLocationInfo(
-      // TEMPORARY fallback until the Google Maps API is connected.
-      latitude: picked.hasLocation ? picked.latitude! : kTemporaryLatitude,
-      longitude: picked.hasLocation ? picked.longitude! : kTemporaryLongitude,
-      address: state.address,
-    );
+    // final picked = state.location;
+    // final branchLocation = DeliveryLocationInfo(
+    //   // TEMPORARY fallback until the Google Maps API is connected.
+    //   latitude: picked.hasLocation ? picked.latitude! : kTemporaryLatitude,
+    //   longitude: picked.hasLocation ? picked.longitude! : kTemporaryLongitude,
+    //   address: state.address,
+    // );
 
     state = state.copyWith(isSubmitting: true, clearError: true);
     try {
