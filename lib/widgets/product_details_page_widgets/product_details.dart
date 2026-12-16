@@ -32,6 +32,7 @@ class ProductDetails extends ConsumerWidget {
         price: 0,
         quantity: 0,
         allowAttachImage: false,
+        productImage: "",
       ),
     );
     controller.text = item != null ? item.quantity.toString() : controller.text;
@@ -54,6 +55,7 @@ class ProductDetails extends ConsumerWidget {
               price: product.price,
               title: product.title,
               allowAttachImage: product.enabledImageAttachment,
+              productImage: product.thumbnail ?? "",
             ),
             SizedBox(height: 20),
           ],
@@ -65,6 +67,7 @@ class ProductDetails extends ConsumerWidget {
         title: product.title,
         controller: controller,
         allowAttachImage: product.enabledImageAttachment,
+        productImage: product.thumbnail ?? "",
       ),
     );
   }

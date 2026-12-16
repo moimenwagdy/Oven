@@ -61,6 +61,18 @@ List<MainCategory> mainCatsList = [
     deadline: 1200,
     products: ["P11", "P13", "P15"],
   ),
+  MainCategory(
+    id: "641",
+    title: "Test Item 1",
+    deadline: 1200,
+    products: ["P22", "P33", "P44"],
+  ),
+  MainCategory(
+    id: "642",
+    title: "Test Item 2",
+    deadline: 1200,
+    products: ["P16", "P18", "P20"],
+  ),
 ];
 List<MainCategory> arabicMainCatsList = [
   MainCategory(id: "12", title: "الكيك", deadline: 900),
@@ -92,5 +104,17 @@ List<MainCategory> arabicMainCatsList = [
     title: "مشروبات ساخنة",
     deadline: 1200,
     products: ["P11", "P13", "P15"],
+  ),
+  MainCategory(
+    id: "641",
+    title: "Test Item 1",
+    deadline: 1200,
+    products: ["P22", "P33", "P44"],
+  ),
+  MainCategory(
+    id: "642",
+    title: "Test Item 2",
+    deadline: 1200,
+    products: ["P16", "P18", "P20"],
   ),
 ];

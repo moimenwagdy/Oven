@@ -9,18 +9,12 @@ class AlignedText extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "- ",
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall?.copyWith(fontFamily: "Poppins"),
-        ),
         Expanded(
           child: Text(
             text,
             style: Theme.of(
               context,
-            ).textTheme.labelMedium?.copyWith(fontFamily: "Poppins"),
+            ).textTheme.labelLarge?.copyWith(fontSize: 10),
           ),
         ),
       ],

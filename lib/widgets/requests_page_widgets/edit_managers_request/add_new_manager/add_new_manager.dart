@@ -54,6 +54,7 @@ class _AddNewManagerState extends ConsumerState<AddNewManager> {
       managedBranchIdsProvider(BranchSelectionScope.invite),
     );
     final canGenerate = !_isGenerating && generatedLinks.length < _maxLinks;
+    final theme = Theme.of(context);
 
     return Column(
       children: [
@@ -69,7 +70,7 @@ class _AddNewManagerState extends ConsumerState<AddNewManager> {
         SizedBox(height: 20),
         Text(
           "Click the button below to generate the link.",
-          style: Theme.of(context).textTheme.labelLarge,
+          style: theme.textTheme.labelLarge,
         ),
         SizedBox(height: 25),
         SizedBox(
@@ -78,8 +79,8 @@ class _AddNewManagerState extends ConsumerState<AddNewManager> {
           child: FormSubmitButtom(
             textChild: Text(
               "Generate link",
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
               ),
             ),
             onPressed: branchIds.isEmpty || !canGenerate

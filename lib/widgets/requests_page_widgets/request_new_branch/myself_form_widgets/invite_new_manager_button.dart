@@ -6,6 +6,8 @@ class InviteNewManagerButton extends StatelessWidget {
   const InviteNewManagerButton({super.key, required this.onPressed});
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 40),
       margin: EdgeInsets.only(top: 10),
@@ -17,8 +19,8 @@ class InviteNewManagerButton extends StatelessWidget {
           children: [
             Text(
               "Invite New Manager",
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
               ),
             ),
           ],

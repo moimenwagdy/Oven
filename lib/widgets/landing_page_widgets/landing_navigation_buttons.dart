@@ -9,6 +9,8 @@ class LandingNavigationButtons extends StatelessWidget {
   const LandingNavigationButtons({super.key});
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16),
       child: SizedBox(
@@ -47,21 +49,18 @@ class LandingNavigationButtons extends StatelessWidget {
                       Transform.translate(
                         offset: const Offset(0, -12),
                         child: Container(
-                          color: Theme.of(context).colorScheme.onPrimary,
+                          color: theme.colorScheme.onPrimary,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
                             vertical: 2,
                           ),
                           child: Text(
                             context.l10n.personalOperations,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(
-                                  fontSize: 12,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontSize: 12,
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),

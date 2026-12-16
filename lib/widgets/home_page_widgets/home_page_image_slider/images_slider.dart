@@ -28,6 +28,8 @@ class ImageSlidingAnnouncmentState extends State<ImageSlidingAnnouncment> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
       margin: EdgeInsets.only(top: 10),
       height: context.isSmallDevice ? 160 : 180,
@@ -82,17 +84,16 @@ class ImageSlidingAnnouncmentState extends State<ImageSlidingAnnouncment> {
                             builder: (context, currentIndex, _) {
                               return Text(
                                 placeholders[entry.key],
-                                style: Theme.of(context).textTheme.headlineLarge
-                                    ?.copyWith(
-                                      color: Colors.amber[100],
-                                      shadows: [
-                                        Shadow(
-                                          offset: Offset(2, 2),
-                                          blurRadius: 6,
-                                          color: Colors.black54,
-                                        ),
-                                      ],
+                                style: theme.textTheme.headlineLarge?.copyWith(
+                                  color: Colors.amber[100],
+                                  shadows: [
+                                    Shadow(
+                                      offset: Offset(2, 2),
+                                      blurRadius: 6,
+                                      color: Colors.black54,
                                     ),
+                                  ],
+                                ),
                               );
                             },
                           ),
@@ -119,7 +120,7 @@ class ImageSlidingAnnouncmentState extends State<ImageSlidingAnnouncment> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: currentIndex == entry.key
-                            ? Theme.of(context).colorScheme.primary
+                            ? theme.colorScheme.primary
                             : Colors.black.withValues(alpha: .3),
                       ),
                     ),

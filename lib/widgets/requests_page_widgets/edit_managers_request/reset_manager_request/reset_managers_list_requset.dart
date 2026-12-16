@@ -82,6 +82,7 @@ class _ResetManagersListRequsetState
     ];
     final resetLinks = ref.watch(resetManagersProvider);
     final expandedIds = ref.watch(expandCollpseResetManagerProvider);
+    final theme = Theme.of(context);
 
     return SingleChildScrollView(
       child: Column(
@@ -115,7 +116,7 @@ class _ResetManagersListRequsetState
                 ? Center(
                     child: Text(
                       "No branch selected",
-                      style: Theme.of(context).textTheme.labelLarge,
+                      style: theme.textTheme.labelLarge,
                     ),
                   )
                 : managersAsync.when(
@@ -129,7 +130,7 @@ class _ResetManagersListRequsetState
                         return Center(
                           child: Text(
                             "No other managers to reset",
-                            style: Theme.of(context).textTheme.labelLarge,
+                            style: theme.textTheme.labelLarge,
                           ),
                         );
                       }
@@ -184,8 +185,8 @@ class _ResetManagersListRequsetState
             child: FormSubmitButtom(
               textChild: Text(
                 "Reset",
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onPrimary,
                 ),
               ),
               onPressed: _selectedIds.isEmpty

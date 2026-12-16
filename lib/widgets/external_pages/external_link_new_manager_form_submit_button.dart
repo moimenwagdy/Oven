@@ -12,14 +12,16 @@ class ExternalLinkFirstPageNewManagerFormSubmitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return SizedBox(
       width: 150,
       height: 50,
       child: FormSubmitButtom(
         textChild: Text(
           "Submit",
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onPrimary,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onPrimary,
           ),
         ),
         onPressed: onClick,

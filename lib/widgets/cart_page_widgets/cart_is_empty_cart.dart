@@ -9,8 +9,10 @@ class CartIsEmptyCart extends ConsumerWidget {
   const CartIsEmptyCart({super.key, this.extendHeight = false});
   @override
   Widget build(BuildContext context, ref) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
-    final secondaryColor = Theme.of(context).colorScheme.onPrimary;
+    final theme = Theme.of(context);
+
+    final primaryColor = theme.colorScheme.primary;
+    final secondaryColor = theme.colorScheme.onPrimary;
     return Container(
       width: context.screenWidth * .95,
       constraints: BoxConstraints(maxHeight: 200),

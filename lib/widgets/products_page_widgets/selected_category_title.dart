@@ -27,7 +27,6 @@ class SelectedCategoryTitle extends ConsumerWidget {
         ? selectedSubCategory.name
         : selectedMainCategory!.title;
     return Container(
-      // color: Theme.of(context).colorScheme.primary.withValues(alpha: .1),
       width: context.screenWidth,
       height: 35,
       margin: const EdgeInsets.symmetric(vertical: 5),

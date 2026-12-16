@@ -42,7 +42,6 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
         headerSliverBuilder: (context, _) => [
           SliverAppBar(
             primary: false,
-
             toolbarHeight: context.isSmallDevice
                 ? context.screenHeight *
                       ScreenHeightsByPercentage.productsPageCategoriesSection
@@ -60,6 +59,7 @@ class _ProductsPageState extends ConsumerState<ProductsPage> {
             flexibleSpace: Column(
               children: [
                 CategoriesFilterContainer(),
+                // SizedBox(height: 2.5),
                 Expanded(
                   child: Stack(
                     children: [

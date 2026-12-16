@@ -26,16 +26,15 @@ class ResetManagerItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     final link = this.link;
+    final theme = Theme.of(context);
+
     return link == null
         ? CheckboxListTile.adaptive(
             checkboxScaleFactor: .9,
             visualDensity: VisualDensity.compact,
             contentPadding: EdgeInsets.symmetric(horizontal: 32),
             enabled: isSelected || canSelectMore,
-            title: Text(
-              manager.name,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            title: Text(manager.name, style: theme.textTheme.labelLarge),
             value: isSelected,
             onChanged: (val) => onSelectionChanged(!isSelected),
           )
@@ -44,7 +43,7 @@ class ResetManagerItem extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: !expanded
-                  ? Theme.of(context).colorScheme.primary.withValues(alpha: .1)
+                  ? theme.colorScheme.primary.withValues(alpha: .1)
                   : null,
               borderRadius: BorderRadius.circular(12),
             ),
@@ -60,10 +59,7 @@ class ResetManagerItem extends ConsumerWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        manager.name,
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
+                      Text(manager.name, style: theme.textTheme.labelLarge),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Icon(
@@ -126,7 +122,7 @@ class ResetManagerItem extends ConsumerWidget {
 //                   dense: true,
 //                   title: Text(
 //                     manager.name,
-//                     style: Theme.of(context).textTheme.labelLarge,
+//                     style: theme.textTheme.labelLarge,
 //                   ),
 //                   value: isSelected,
 //                   onChanged: (val) => onSelectionChanged(!isSelected),
@@ -145,7 +141,7 @@ class ResetManagerItem extends ConsumerWidget {
 //                   initiallyExpanded: true,
 //                   title: Text(
 //                     manager.name,
-//                     style: Theme.of(context).textTheme.labelLarge,
+//                     style: theme.textTheme.labelLarge,
 //                   ),
 //                   tilePadding: EdgeInsets.symmetric(horizontal: 15),
 //                   dense: true,

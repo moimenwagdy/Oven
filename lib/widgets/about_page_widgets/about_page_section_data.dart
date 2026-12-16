@@ -6,7 +6,7 @@ class AboutPageSectionData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       child: Text(
         sectionData,
         style: Theme.of(context).textTheme.bodySmall,

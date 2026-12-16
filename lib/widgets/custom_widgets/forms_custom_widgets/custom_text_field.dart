@@ -33,6 +33,7 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: !context.isPortrait
@@ -54,7 +55,7 @@ class CustomTextField extends StatelessWidget {
         obscureText: obscureText,
         keyboardType: inputType,
         textAlign: TextAlign.start,
-        style: Theme.of(context).textTheme.bodyMedium,
+        style: theme.textTheme.bodyMedium,
         decoration: InputDecoration(
           suffixIcon: suffix,
           suffixIconConstraints: const BoxConstraints(
@@ -62,10 +63,7 @@ class CustomTextField extends StatelessWidget {
             minHeight: 0,
           ),
           enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: Theme.of(context).colorScheme.primary,
-              width: 1,
-            ),
+            borderSide: BorderSide(color: theme.colorScheme.primary, width: 1),
             borderRadius: BorderRadius.all(Radius.circular(10)),
           ),
           contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 20),
@@ -76,18 +74,16 @@ class CustomTextField extends StatelessWidget {
           helperStyle: TextStyle(color: Colors.transparent),
 
           /// PLACEHOLDER COLOR
-          labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+          labelStyle: theme.textTheme.titleSmall?.copyWith(
             color: Theme.of(
               context,
             ).colorScheme.onSurface.withValues(alpha: .5),
           ),
-          floatingLabelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.secondary,
+          floatingLabelStyle: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.secondary,
           ),
           border: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+            borderSide: BorderSide(color: theme.colorScheme.primary),
             borderRadius: BorderRadius.all(Radius.circular(10)),
           ),
           focusedBorder: const OutlineInputBorder(

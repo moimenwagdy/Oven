@@ -17,6 +17,8 @@ class LoginWithGoogleAppleFacebookIconsFrame extends StatelessWidget {
   final GestureTapCallback onTap;
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       spacing: 5,
       children: [
@@ -26,7 +28,7 @@ class LoginWithGoogleAppleFacebookIconsFrame extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: BoxBorder.all(
-              color: Theme.of(context).colorScheme.onSurface.withValues(
+              color: theme.colorScheme.onSurface.withValues(
                 alpha: context.isDarkMode ? .15 : .09,
               ),
             ),
@@ -38,7 +40,7 @@ class LoginWithGoogleAppleFacebookIconsFrame extends StatelessWidget {
             ),
           ),
         ),
-        Text(brand, style: Theme.of(context).textTheme.labelSmall),
+        Text(brand, style: theme.textTheme.labelSmall),
       ],
     );
   }

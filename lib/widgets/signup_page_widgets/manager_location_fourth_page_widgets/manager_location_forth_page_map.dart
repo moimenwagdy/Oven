@@ -27,6 +27,8 @@ class _ManagerLocationForthPageMapState
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         Padding(
@@ -43,9 +45,7 @@ class _ManagerLocationForthPageMapState
                   child: FormSubmitButtom(
                     textChild: Text(
                       context.l10n.continueButton,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                      ),
+                      style: TextStyle(color: theme.colorScheme.onSecondary),
                     ),
                     onPressed: () => _onSubmit(context),
                   ),
@@ -57,9 +57,7 @@ class _ManagerLocationForthPageMapState
                   child: FormSubmitButtom(
                     textChild: Text(
                       "Skip",
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                      ),
+                      style: TextStyle(color: theme.colorScheme.onSecondary),
                     ),
                     onPressed: () {
                       ref.read(managerLocationProvider.notifier).skip();

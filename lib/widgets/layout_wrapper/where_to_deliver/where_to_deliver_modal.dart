@@ -15,6 +15,7 @@ class WhereToDeliverModal extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(currentSessionProvider);
+    final theme = Theme.of(context);
 
     if (session == null) {
       return GestureDetector(
@@ -23,7 +24,7 @@ class WhereToDeliverModal extends ConsumerWidget {
         },
         child: Text(
           context.l10n.whereToDeliver,
-          style: TextStyle(color: Theme.of(context).colorScheme.primary),
+          style: TextStyle(color: theme.colorScheme.primary),
         ),
       );
     }
@@ -43,7 +44,7 @@ class WhereToDeliverModal extends ConsumerWidget {
         child: Text(
           limitedTextWords(valueToShow, 4),
           style: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
+            color: theme.colorScheme.primary,
             shadows: [
               Shadow(
                 offset: const Offset(1, 1),
@@ -59,6 +60,8 @@ class WhereToDeliverModal extends ConsumerWidget {
 }
 
 void showTopSheet(BuildContext context) {
+  final theme = Theme.of(context);
+
   showGeneralDialog(
     context: context,
     barrierDismissible: true,
@@ -76,7 +79,7 @@ void showTopSheet(BuildContext context) {
               width: context.screenWidth * .9,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
+                color: theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const BuildRadioList(),
@@ -98,6 +101,8 @@ class BuildRadioList extends ConsumerWidget {
     final effectiveId = ref.watch(effectiveDeliveryOptionProvider)?.id;
     final isPersonal = ref.watch(currentSessionProvider) is PersonalSession;
     final hasOwnerAddress = options.any((o) => o.id == 'owner');
+    final theme = Theme.of(context);
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -125,7 +130,7 @@ class BuildRadioList extends ConsumerWidget {
                 children: [
                   Text(
                     shortcut,
-                    style: Theme.of(context).textTheme.labelLarge,
+                    style: theme.textTheme.labelLarge,
                     softWrap: true,
                   ),
                 ],

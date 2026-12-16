@@ -21,6 +21,7 @@ class CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -32,7 +33,7 @@ class CategoryItem extends StatelessWidget {
                 .16,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
-              color: Theme.of(context).colorScheme.primary.withValues(
+              color: theme.colorScheme.primary.withValues(
                 alpha: context.isDarkMode ? .1 : .2,
               ),
             ),
@@ -49,7 +50,7 @@ class CategoryItem extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: isSelectedCategory
-                  ? Theme.of(context).colorScheme.primary
+                  ? theme.colorScheme.primary
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(2),
             ),
@@ -70,10 +71,10 @@ class CategoryItem extends StatelessWidget {
                       title,
                       overflow: TextOverflow.ellipsis,
                       textScaler: TextScaler.linear(.9),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      style: theme.textTheme.labelLarge?.copyWith(
                         color: isSelectedCategory
-                            ? Theme.of(context).colorScheme.onPrimary
-                            : Theme.of(context).colorScheme.onSurface,
+                            ? theme.colorScheme.onPrimary
+                            : theme.colorScheme.onSurface,
                         fontSize: context.isSmallDevice ? 10 : 11,
                       ),
                     ),

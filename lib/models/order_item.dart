@@ -53,9 +53,3 @@ class OrderItem {
     'deliveryDate': deliveryDate?.toIso8601String(),
   };
 }
-
-// 1-Trademark ID
-// 2-Branch ID
-// 3-OrderItems
-// 4-Order Date
-// 5-Order Taker

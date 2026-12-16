@@ -12,6 +12,7 @@ class DiscountedPrice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final priceAfterDiscount = price - ((price * discount) / 100);
+    final theme = Theme.of(context);
 
     return Column(
       children: [
@@ -20,7 +21,7 @@ class DiscountedPrice extends StatelessWidget {
             '${priceAfterDiscount.toStringAsFixed(2)} LE',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primary,
+              color: theme.colorScheme.primary,
             ),
           ),
         Text(
@@ -28,10 +29,10 @@ class DiscountedPrice extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             decoration: TextDecoration.lineThrough,
-            color: Theme.of(context).colorScheme.error,
+            color: theme.colorScheme.error,
             fontWeight: FontWeight.bold,
             decorationThickness: 2,
-            decorationColor: Theme.of(context).colorScheme.onSurface,
+            decorationColor: theme.colorScheme.onSurface,
             decorationStyle: TextDecorationStyle.solid,
           ),
         ),

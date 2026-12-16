@@ -6,30 +6,29 @@ import 'package:oven/providers/cart_provider/cart_comment_notifier.dart';
 import 'package:oven/providers/cart_provider/cart_notifier.dart';
 import 'package:oven/providers/current_session_provider/current_session_provider.dart';
 import 'package:oven/providers/pop_provider/pop_provider.dart';
+import 'package:oven/providers/recent_orders_provider/order_edit_session_provider.dart';
 import 'package:oven/providers/recent_orders_provider/recent_orders_provider.dart';
 import 'package:oven/providers/schedule_order_provider/scheduled_order_date_provider.dart';
-import 'package:oven/utils/helpers/delete_cart_images_folder.dart';
 import 'package:oven/utils/helpers/localization_extension.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:oven/widgets/custom_widgets/custom_global_button.dart';
-import 'package:oven/widgets/orders_page_widgets/recent_orders_items.dart';
+import 'package:oven/models/order_item.dart';
 import 'package:uuid/uuid.dart';
 
 class ConfirmCartButton extends ConsumerWidget {
   const ConfirmCartButton({super.key});
   @override
   Widget build(BuildContext context, ref) {
+    final theme = Theme.of(context);
+
     final isLoggedIn = ref.watch(
       currentSessionProvider.select((session) => session != null),
     );
+
+    final isEditing = ref.watch(
+      orderEditSessionProvider.select((s) => s.value != null),
+    );
     final cartList = ref.watch(cartProvider).value;
-    final caaart = ref.watch(cartProvider);
-
-    final itemWithImage = caaart.whenData((date) {
-      return date.indexWhere((item) => item.image != null);
-    });
-    final hasImage = itemWithImage.value != -1;
-
     final orderContentList = cartList?.map((ele) {
       return ele.title;
     }).toList();
@@ -46,6 +45,7 @@ class ConfirmCartButton extends ConsumerWidget {
     );
     final taxes = (totalCost! * .10);
     final netTotal = (totalCost + taxes + 15);
+    // print("from cart confirm button : ${cartList.} ");
     return Container(
       width: context.screenWidth * .65,
       height: context.isSmallDevice ? 40 : 50,
@@ -56,18 +56,40 @@ class ConfirmCartButton extends ConsumerWidget {
           if (!isLoggedIn) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                backgroundColor: Theme.of(context).colorScheme.error,
+                backgroundColor: theme.colorScheme.error,
                 duration: const Duration(milliseconds: 1200),
                 content: Text(
                   context.isArabic ? 'الرجاء تسجيل الدخول' : 'Please Login',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.surface,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.surface,
                     fontWeight: FontWeight.bold,
                   ),
                   textAlign: TextAlign.center,
                 ),
               ),
             );
+            return;
+          }
+
+          if (isEditing) {
+            ref
+                .read(recentOrdersListProvider.notifier)
+                .replaceOrder(
+                  OrderItem(
+                    id: ref.read(orderEditSessionProvider).value!.orderId,
+                    itemsList: orderContentList!,
+                    totalCost: netTotal,
+                    cartData: cartList!,
+                    status: scheduledDate != null ? "Scheduled" : "Preparing",
+                    date: DateTime.now(),
+                    deliveryDate: deliveryDate,
+                    orderComment: cartComment,
+                  ),
+                );
+
+            ref.read(orderEditSessionProvider.notifier).finish();
+            ref.read(cartProvider.notifier).clearCart();
+            context.go("/orders");
             return;
           }
           ref
@@ -81,32 +103,24 @@ class ConfirmCartButton extends ConsumerWidget {
                   status: scheduledDate != null
                       ? "Scheduled"
                       : filteringvalues[random.nextInt(filteringvalues.length)],
-
                   date: DateTime.now(),
                   deliveryDate: deliveryDate,
                   orderComment: cartComment,
                 ),
               );
-
           ref.read(cartProvider.notifier).clearCart();
-          if (hasImage) {
-            deleteCartImageFolder(
-              cartList[itemWithImage.value!].image!.path.toString(),
-            );
-          }
           ref.read(scheduledOrderDateProvider.notifier).updateDate(null);
-
           ref.read(navigationIndexProvider.notifier).setNavigationIndex(2);
           ref.read(cartCommentProvider.notifier).setCartComment("comment");
           context.go("/orders");
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: Theme.of(context).colorScheme.primary,
+              backgroundColor: theme.colorScheme.primary,
               duration: const Duration(milliseconds: 1200),
               content: Text(
                 context.isArabic ? 'تم تأكيد الطلب' : 'Order Placed',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.surface,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.surface,
                   fontWeight: FontWeight.bold,
                 ),
                 textAlign: TextAlign.center,

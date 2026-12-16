@@ -17,6 +17,8 @@ class ReceiptDataItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final stringifiedQuantity = quantity.toString();
     final stringifiedPrice = price.toString();
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
       child: Row(
@@ -26,8 +28,8 @@ class ReceiptDataItem extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               stringifiedQuantity,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontSize: 12,
               ),
             ),
@@ -39,20 +41,20 @@ class ReceiptDataItem extends StatelessWidget {
               description,
               softWrap: true,
               overflow: TextOverflow.visible,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontSize: 12,
               ),
             ),
           ),
           Container(
             width: (context.screenWidth - 26) * .22,
-            padding: EdgeInsets.fromLTRB(8,0,0,0),
+            padding: EdgeInsets.fromLTRB(8, 0, 0, 0),
             child: Text(
               "$stringifiedPrice EGP",
               textAlign: TextAlign.start,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontSize: 12,
               ),
             ),
@@ -62,8 +64,8 @@ class ReceiptDataItem extends StatelessWidget {
             child: Text(
               '${price * quantity} EGP',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontSize: 12,
               ),
             ),

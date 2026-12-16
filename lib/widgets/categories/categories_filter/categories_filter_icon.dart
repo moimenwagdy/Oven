@@ -11,9 +11,7 @@ class CategoriesFilterIcon extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // final selectedIds = ref.watch(mainCategoryFilterProvider);
-    // final isActive = selectedIds.isNotEmpty;
-
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
@@ -41,9 +39,9 @@ class CategoriesFilterIcon extends ConsumerWidget {
                     },
                     textChild: Text(
                       context.l10n.filter,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      style: theme.textTheme.labelLarge?.copyWith(
                         fontSize: 12,
-                        color: Theme.of(context).colorScheme.onPrimary,
+                        color: theme.colorScheme.onPrimary,
                       ),
                     ),
                   ),

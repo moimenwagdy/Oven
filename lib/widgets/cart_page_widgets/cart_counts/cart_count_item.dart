@@ -11,6 +11,8 @@ class CartCountItem extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
       width: context.screenWidth * .80,
@@ -22,8 +24,8 @@ class CartCountItem extends StatelessWidget {
             constraints: BoxConstraints(minWidth: 130),
             child: Text(
               countKey,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: theme.colorScheme.onSurface,
               ),
             ),
           ),
@@ -34,15 +36,13 @@ class CartCountItem extends StatelessWidget {
                 Text(
                   countValue,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: TextStyle(color: theme.colorScheme.onSurface),
                 ),
                 SizedBox(width: 5),
                 Text(
                   "EGP",
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurface,
                   ),
                 ),
               ],

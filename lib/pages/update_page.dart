@@ -67,6 +67,8 @@ class _UpdatePageState extends State<UpdatePage> {
   Widget build(BuildContext context) {
     final bool isAndroid = Platform.isAndroid;
     final bool isIOS = Platform.isIOS;
+    final theme = Theme.of(context);
+
     final String storeName = isIOS
         ? "Apple Store"
         : isAndroid
@@ -89,9 +91,7 @@ class _UpdatePageState extends State<UpdatePage> {
                 Container(
                   width: double.infinity,
                   height: 150,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: .09),
+                  color: theme.colorScheme.onSurface.withValues(alpha: .09),
                 ),
                 Image.asset(
                   "lib/assets/logo_larg.png",
@@ -106,7 +106,7 @@ class _UpdatePageState extends State<UpdatePage> {
               children: [
                 Text(
                   "New Update Available".toUpperCase(),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w900,
                     letterSpacing: 2,
                   ),
@@ -124,10 +124,8 @@ class _UpdatePageState extends State<UpdatePage> {
                       context.isSmallDevice ? 300 : 345,
                       context.isSmallDevice ? 48 : 60,
                     ),
-                    backgroundColor: Theme.of(context).colorScheme.onPrimary,
-                    side: BorderSide(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    backgroundColor: theme.colorScheme.onPrimary,
+                    side: BorderSide(color: theme.colorScheme.primary),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
@@ -135,8 +133,8 @@ class _UpdatePageState extends State<UpdatePage> {
                   onPressed: performAndroidUpdate,
                   child: Text(
                     "Update now",
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: theme.colorScheme.primary,
                     ),
                   ),
                 ),

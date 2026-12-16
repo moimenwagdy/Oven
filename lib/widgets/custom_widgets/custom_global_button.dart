@@ -13,12 +13,13 @@ class CustomGlobalButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget buttonChild;
+    final theme = Theme.of(context);
 
     if (child is String) {
       buttonChild = Text(
         child as String,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: Theme.of(context).colorScheme.onPrimary,
+        style: theme.textTheme.labelLarge?.copyWith(
+          color: theme.colorScheme.onPrimary,
         ),
       );
     } else if (child is Widget) {
@@ -30,8 +31,8 @@ class CustomGlobalButton extends StatelessWidget {
     }
     return FilledButton(
       style: FilledButton.styleFrom(
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        side: BorderSide(color: Theme.of(context).colorScheme.primary),
+        backgroundColor: theme.colorScheme.primary,
+        side: BorderSide(color: theme.colorScheme.primary),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
       onPressed: onPressed,

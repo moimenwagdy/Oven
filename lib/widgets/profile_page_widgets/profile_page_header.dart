@@ -12,6 +12,8 @@ class ProfilePageHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(currentSessionProvider);
+    final theme = Theme.of(context);
+
     return Container(
       decoration: BoxDecoration(
         color: primary.withValues(alpha: .2),
@@ -20,7 +22,7 @@ class ProfilePageHeader extends ConsumerWidget {
       margin: EdgeInsets.symmetric(horizontal: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Padding(
             padding: const EdgeInsets.all(15),
@@ -28,7 +30,7 @@ class ProfilePageHeader extends ConsumerWidget {
               width: context.isSmallDevice ? 90 : 110,
               height: context.isSmallDevice ? 90 : 110,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onSecondaryFixed,
+                color: theme.colorScheme.onSecondaryFixed,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
@@ -41,12 +43,15 @@ class ProfilePageHeader extends ConsumerWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 15, 10, 15),
-              child: switch (session) {
-                null => const SizedBox.shrink(),
-                PersonalSession s => _PersonalLines(name: s.name),
-                ManagerSession() => const _ManagerLines(),
-              },
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: switch (session) {
+                  null => const SizedBox.shrink(),
+                  PersonalSession s => _PersonalLines(name: s.name),
+                  ManagerSession() => const _ManagerLines(),
+                },
+              ),
             ),
           ),
         ],
@@ -61,12 +66,14 @@ class _PersonalLines extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(name, style: Theme.of(context).textTheme.displaySmall),
+        Text(name, style: theme.textTheme.displaySmall),
         const SizedBox(height: 10),
-        Text('Personal account', style: Theme.of(context).textTheme.titleSmall),
+        Text('Personal account', style: theme.textTheme.titleSmall),
       ],
     );
   }
@@ -92,22 +99,23 @@ class _ManagerLines extends ConsumerWidget {
       TrademarkAdminRole() || TrademarkManagerRole() => 'All branches',
       NoAccessRole() || null => null,
     };
+    final theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (trademarkName != null)
-          Text(trademarkName, style: Theme.of(context).textTheme.displaySmall),
+          Text(trademarkName, style: theme.textTheme.displaySmall),
         const SizedBox(height: 10),
         if (branchesLabel != null)
           Text(
             branchesLabel,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleSmall,
+            style: theme.textTheme.titleSmall,
           ),
         if (roleLabel != null)
-          Text(roleLabel, style: Theme.of(context).textTheme.titleSmall),
+          Text(roleLabel, style: theme.textTheme.titleSmall),
       ],
     );
   }

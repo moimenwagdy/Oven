@@ -8,6 +8,8 @@ class DontHaveAccount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return CustomGestureDetectorMessageAndAction(
       primaryMessage: "${context.l10n.haveNoAccount} ",
       actionToTake: () {
@@ -15,7 +17,7 @@ class DontHaveAccount extends StatelessWidget {
       },
       gestureChild: Text(
         context.l10n.signup,
-        style: Theme.of(context).textTheme.labelLarge,
+        style: theme.textTheme.labelLarge,
       ),
     );
   }

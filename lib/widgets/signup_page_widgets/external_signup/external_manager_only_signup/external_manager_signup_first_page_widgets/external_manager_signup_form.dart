@@ -26,6 +26,8 @@ class _ExternalManagerSignupFormState extends State<ExternalManagerSignupForm> {
       }
     }
 
+    final theme = Theme.of(context);
+
     return Form(
       key: _formKey,
       child: Column(
@@ -39,9 +41,7 @@ class _ExternalManagerSignupFormState extends State<ExternalManagerSignupForm> {
               textChild: Text(
                 context.l10n.countinue,
 
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSecondary,
-                ),
+                style: TextStyle(color: theme.colorScheme.onSecondary),
               ),
               onPressed: onPress,
             ),
@@ -49,7 +49,7 @@ class _ExternalManagerSignupFormState extends State<ExternalManagerSignupForm> {
           SizedBox(height: 20.h),
           Text(
             "Submitting this form will confirm you as a manager for ${widget.payload} Branch ",
-            style: Theme.of(context).textTheme.labelSmall,
+            style: theme.textTheme.labelSmall,
             textAlign: TextAlign.center,
           ),
         ],

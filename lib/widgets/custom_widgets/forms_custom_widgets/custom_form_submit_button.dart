@@ -7,12 +7,13 @@ class FormSubmitButtom extends StatelessWidget {
   const FormSubmitButtom({super.key, required this.textChild, this.onPressed});
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         minimumSize: Size.zero,
-        backgroundColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: theme.colorScheme.primary,
         foregroundColor: lighterPrimary,
-        overlayColor: Theme.of(context).colorScheme.onPrimary,
+        overlayColor: theme.colorScheme.onPrimary,
         padding: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         animationDuration: const Duration(milliseconds: 200),

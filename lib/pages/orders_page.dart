@@ -3,10 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oven/providers/current_session_provider/current_session_provider.dart';
 import 'package:oven/providers/recent_orders_provider/recent_order_filter_provider.dart';
 import 'package:oven/providers/recent_orders_provider/recent_orders_provider.dart';
-import 'package:oven/widgets/custom_widgets/custom_global_button.dart';
 import 'package:oven/widgets/custom_widgets/not_logged_in_card.dart';
 import 'package:oven/widgets/custom_widgets/spinner.dart';
-import 'package:oven/widgets/orders_page_widgets/recent_orders_item.dart';
+import 'package:oven/widgets/orders_page_widgets/order_items.dart';
 
 class OrdersPage extends ConsumerWidget {
   const OrdersPage({super.key});
@@ -21,11 +20,13 @@ class OrdersPage extends ConsumerWidget {
       loading: () => const SmallSpinner(),
       error: (e, _) => const Center(child: Text("")),
       data: (ordersList) {
+        final sortedList = [...ordersList]
+          ..sort((a, b) => b.date.compareTo(a.date));
         final usableList = selectedFilter != null
-            ? ordersList
+            ? sortedList
                   .where((order) => order.status == selectedFilter)
                   .toList()
-            : ordersList;
+            : sortedList;
 
         if (!isLoggedIn) {
           return Center(child: NotLoggedInCard(extendHeight: true));
@@ -40,27 +41,7 @@ class OrdersPage extends ConsumerWidget {
                     style: Theme.of(context).textTheme.displaySmall,
                   ),
                 )
-              : Column(
-                  children: [
-                    Expanded(
-                      child: ListView.builder(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        itemCount: usableList.length,
-                        itemBuilder: (context, index) {
-                          return RecentOrdersItem(orderItem: usableList[index]);
-                        },
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: CustomGlobalButton(
-                        child: const Text("Reset"),
-                        onPressed: () =>
-                            ref.read(recentOrdersListProvider.notifier).reset(),
-                      ),
-                    ),
-                  ],
-                ),
+              : OrderItems(ordersList: usableList),
         );
       },
     );

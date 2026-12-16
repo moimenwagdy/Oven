@@ -13,11 +13,16 @@ class CartNotifier extends _$CartNotifier {
   FutureOr<List<CartItem>> build() async {
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString('cart');
-    if (stored != null) {
+    if (stored == null) return [];
+    try {
       final List decoded = jsonDecode(stored);
-      return decoded.map((e) => CartItem.fromJson(e)).toList();
+      return decoded
+          .map((e) => CartItem.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
+    } catch (_) {
+      await prefs.remove('cart');
+      return [];
     }
-    return [];
   }
 
   Future<void> _mutate(
@@ -127,6 +132,7 @@ class CartItem {
   final String id;
   final String title;
   final double price;
+  final String productImage;
   final bool allowAttachImage;
   int quantity;
   String? comment;
@@ -136,6 +142,7 @@ class CartItem {
     required this.id,
     required this.title,
     required this.price,
+    required this.productImage,
     required this.allowAttachImage,
     this.quantity = 1,
     this.comment,
@@ -154,6 +161,7 @@ class CartItem {
     int? quantity,
     String? comment,
     Object? image = _unset,
+    String? productImage,
   }) {
     return CartItem(
       id: id ?? this.id,
@@ -163,6 +171,7 @@ class CartItem {
       quantity: quantity ?? this.quantity,
       comment: comment ?? this.comment,
       image: identical(image, _unset) ? this.image : image as XFile?,
+      productImage: productImage ?? this.productImage,
     );
   }
 
@@ -170,6 +179,7 @@ class CartItem {
     return CartItem(
       id: json['id'] as String,
       title: json['title'] as String,
+      productImage: (json['productImage'] as String?) ?? '',
       price: (json['price'] as num).toDouble(),
       quantity: json['quantity'] as int,
       comment: json['comment'] as String?,
@@ -186,5 +196,6 @@ class CartItem {
     'comment': comment,
     'image': image?.path,
     'allowAttachImage': allowAttachImage,
+    'productImage': productImage,
   };
 }

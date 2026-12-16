@@ -8,6 +8,8 @@ class ReceiptCounter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -22,8 +24,8 @@ class ReceiptCounter extends StatelessWidget {
                     width: (context.screenWidth - 26) * .275,
                     child: Text(
                       context.l10n.subTotal,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
                         fontSize: 12,
                       ),
                       textAlign: TextAlign.start,
@@ -33,8 +35,8 @@ class ReceiptCounter extends StatelessWidget {
                     width: (context.screenWidth - 26) * .275,
                     child: Text(
                       "580 EGP",
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
                         fontSize: 12,
                       ),
                       textAlign: TextAlign.center,
@@ -49,8 +51,8 @@ class ReceiptCounter extends StatelessWidget {
                     child: Text(
                       "${context.l10n.taxes} (5%)",
                       textAlign: TextAlign.start,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
                         fontSize: 12,
                       ),
                     ),
@@ -60,8 +62,8 @@ class ReceiptCounter extends StatelessWidget {
                     child: Text(
                       "56 EGP",
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
                         fontSize: 12,
                       ),
                     ),
@@ -82,8 +84,8 @@ class ReceiptCounter extends StatelessWidget {
                       child: Text(
                         context.l10n.total,
                         textAlign: TextAlign.start,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.onSurface,
                           fontSize: 12,
                         ),
                       ),
@@ -93,8 +95,8 @@ class ReceiptCounter extends StatelessWidget {
                       child: Text(
                         "547458 EGP",
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.onSurface,
                           fontSize: 12,
                         ),
                       ),

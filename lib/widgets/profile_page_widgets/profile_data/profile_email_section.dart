@@ -48,6 +48,7 @@ class _ProfileEmailSectionState extends ConsumerState<ProfileEmailSection> {
   @override
   Widget build(BuildContext context) {
     final email = ref.watch(currentSessionProvider)?.email ?? '';
+    final theme = Theme.of(context);
 
     return Column(
       children: [
@@ -80,8 +81,8 @@ class _ProfileEmailSectionState extends ConsumerState<ProfileEmailSection> {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               errorMessage!,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.error,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.error,
               ),
             ),
           ),

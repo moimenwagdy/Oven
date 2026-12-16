@@ -10,10 +10,17 @@ import 'package:oven/widgets/custom_widgets/custom_signup_login_input_and_label.
 import 'package:oven/widgets/custom_widgets/forms_custom_widgets/custom_form_submit_button.dart';
 import 'package:oven/widgets/custom_widgets/forms_custom_widgets/custom_text_field.dart';
 import 'package:oven/widgets/requests_page_widgets/request_new_branch/myself_form_widgets/managers_dropdown.dart';
+import 'package:oven/widgets/requests_page_widgets/request_new_branch/myself_form_widgets/myself_form_location_adress_inputs.dart';
 
 class MyselfFormInputs extends ConsumerStatefulWidget {
   final TextEditingController managerController;
-  const MyselfFormInputs({super.key, required this.managerController});
+  final GlobalKey<FormState> formKey;
+
+  const MyselfFormInputs({
+    super.key,
+    required this.managerController,
+    required this.formKey,
+  });
 
   @override
   ConsumerState<MyselfFormInputs> createState() => _MyselfFormInputsState();
@@ -41,7 +48,6 @@ class _MyselfFormInputsState extends ConsumerState<MyselfFormInputs> {
         .allStateIsValid();
 
     return Column(
-      spacing: 10,
       children: [
         CustomSignupLoginInputAndLabel(
           controller: branchNameController,
@@ -53,64 +59,61 @@ class _MyselfFormInputsState extends ConsumerState<MyselfFormInputs> {
               .setBranchName(value),
           validator: (value) => Validators.validateIsNotEmpty(value),
         ),
-        CustomTextField(
-          validator: (p0) =>
-              formStateValid ? null : "Please enter your location",
-          controller: locationController,
-          name: formStateValid ? "Location Entered" : "Enter your location",
-          inputType: TextInputType.text,
-          onFocus: () {
-            showGeneralDialog(
-              context: context,
-              pageBuilder: (context, animation, secondaryAnimation) {
-                return Column(
-                  children: [
-                    MapPage(
-                      onCameraMove: (location) {
-                        ref
-                            .read(newBranchRequestFormProvider.notifier)
-                            .setLocation(
-                              latitude: location.latitude,
-                              longitude: location.longitude,
-                            );
-                        print(location.latitude.toString());
-                      },
-                    ),
-                    Container(
-                      width: double.infinity,
-                      height: 45,
-                      margin: const EdgeInsets.symmetric(
-                        vertical: 25,
-                        horizontal: 20,
-                      ),
-                      child: FormSubmitButtom(
-                        textChild: Text(
-                          "Select this location",
-                          style: Theme.of(
-                            context,
-                          ).textTheme.labelLarge?.copyWith(color: onPrimary),
-                        ),
-                        onPressed: () {
-                          context.goNamed("mySelfAddressInfo");
-                          context.pop();
-                          // notifier.setAddress();
-                          // ref.read(navigationIndexProvider.notifier).setNavigationIndex(5);
-                          // shell.goBranch(5, initialLocation: true);
+        SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: FormSubmitButtom(
+            textChild: Text(
+              formStateValid ? "Location Selected" : "Select location",
+              style: TextStyle(color: onPrimary),
+            ),
+            onPressed: () {
+              showGeneralDialog(
+                context: context,
+                pageBuilder: (context, animation, secondaryAnimation) {
+                  return Column(
+                    children: [
+                      MapPage(
+                        onCameraMove: (location) {
+                          ref
+                              .read(newBranchRequestFormProvider.notifier)
+                              .setLocation(
+                                latitude: location.latitude,
+                                longitude: location.longitude,
+                              );
                         },
                       ),
-                    ),
-                  ],
-                );
-              },
-            );
-          },
-          suffix: formStateValid
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Icon(Icons.check_circle, color: Colors.green),
-                )
-              : null,
+                      Container(
+                        width: double.infinity,
+                        height: 45,
+                        margin: const EdgeInsets.symmetric(
+                          vertical: 25,
+                          horizontal: 20,
+                        ),
+                        child: FormSubmitButtom(
+                          textChild: Text(
+                            "Select this location",
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge?.copyWith(color: onPrimary),
+                          ),
+                          onPressed: () {
+                            context.pop();
+                            // notifier.setAddress();
+                            // ref.read(navigationIndexProvider.notifier).setNavigationIndex(5);
+                            // shell.goBranch(5, initialLocation: true);
+                          },
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
         ),
+        SizedBox(height: 20),
+        MyselfFormLocationAdressInputs(formKey: widget.formKey),
         Column(
           spacing: 10,
           children: [
@@ -124,6 +127,7 @@ class _MyselfFormInputsState extends ConsumerState<MyselfFormInputs> {
               ],
             ),
             CustomTextField(
+              validator: (value) => Validators.validateIsNotEmpty(value),
               controller: widget.managerController,
               inputType: TextInputType.text,
               name: "Select Manager",

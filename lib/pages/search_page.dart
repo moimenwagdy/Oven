@@ -25,11 +25,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget build(BuildContext context) {
     final searchProvier = ref.read(searchProvider.notifier);
     final query = ref.watch(searchProvider);
+    final theme = Theme.of(context);
+
     return Scaffold(
       body: Column(
         children: [
           Container(
-            color: Theme.of(context).colorScheme.onSecondary,
+            color: theme.colorScheme.onSecondary,
             alignment: Alignment.bottomCenter,
             height: 90,
             child: SearchBar(
@@ -50,9 +52,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 searchProvier.setSearchQuery(value);
               },
               autoFocus: true,
-              textStyle: WidgetStatePropertyAll(
-                Theme.of(context).textTheme.labelLarge,
-              ),
+              textStyle: WidgetStatePropertyAll(theme.textTheme.labelLarge),
               trailing: [
                 IconButton(
                   onPressed: () {

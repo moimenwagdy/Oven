@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oven/providers/current_session_provider/current_session_provider.dart';
 import 'package:oven/providers/where_to_devliver_provider/delivery_options_provider.dart';
-import 'package:oven/utils/helpers/localization_extension.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/manager_address_section/manager_profile_address_section.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/profile_address_section/profile_address_section.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/profile_email_section.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/profile_name_section.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/profile_phone_section.dart';
-import 'package:oven/widgets/profile_page_widgets/profile_page_section.dart';
 
 class ProfilePageSections extends ConsumerWidget {
   const ProfilePageSections({super.key});

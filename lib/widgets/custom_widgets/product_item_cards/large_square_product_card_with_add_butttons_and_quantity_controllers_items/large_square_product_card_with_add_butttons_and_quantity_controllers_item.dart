@@ -14,18 +14,18 @@ class LargeSquareProductCardWithAddButttonsAndQuantityControllersItem
   final Product productItem;
   final bool activefavoriteStyle;
   final TextEditingController controller;
-  final bool sepecialStyle;
+  // final bool sepecialStyle;
   const LargeSquareProductCardWithAddButttonsAndQuantityControllersItem({
     super.key,
     required this.productItem,
     required this.controller,
     required this.activefavoriteStyle,
-    required this.sepecialStyle,
+    // required this.sepecialStyle,
   });
 
   @override
   Widget build(BuildContext context) {
-    final image = getRandomTestImage();
+    // final image = getRandomTestImage();
     final double imageHeight = context.isSmallDevice ? 110 : 120;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +44,7 @@ class LargeSquareProductCardWithAddButttonsAndQuantityControllersItem
                     context.push("/products/${productItem.id}");
                   },
                   child: Image.asset(
-                    sepecialStyle ? "lib/assets/Cakes2-1.webp" : image,
+                    productItem.thumbnail ?? "",
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -102,7 +102,7 @@ class LargeSquareProductCardWithAddButttonsAndQuantityControllersItem
                   children: [
                     LargeSquareNodisscountPrice(
                       price: productItem.price,
-                      image: image,
+                      image: productItem.thumbnail ?? "",
                     ),
                   ],
                 ),
@@ -110,7 +110,7 @@ class LargeSquareProductCardWithAddButttonsAndQuantityControllersItem
                 LargeCardDiscountedPrice(
                   price: productItem.price,
                   discount: productItem.discount!,
-                  image: image,
+                  image: productItem.thumbnail ?? "",
                 ),
             ],
           ),
@@ -154,7 +154,7 @@ final List<String> largeCarImages = [
   "lib/assets/whats/aas.jpeg",
 ];
 
-String getRandomTestImage() {
-  final random = Random();
-  return largeCarImages[random.nextInt(largeCarImages.length)];
-}
+// String getRandomTestImage() {
+//   final random = Random();
+//   return largeCarImages[random.nextInt(largeCarImages.length)];
+// }

@@ -14,16 +14,18 @@ class WhiteBackgroundScreenRadiusedForLoginAndSignupForms
   final Widget childWidget;
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: !context.isDarkMode
-          ? Theme.of(context).colorScheme.onSurface
-          : Theme.of(context).colorScheme.primary,
+          ? theme.colorScheme.onSurface
+          : theme.colorScheme.primary,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: !context.isDarkMode
-            ? Theme.of(context).colorScheme.onSurface
-            : Theme.of(context).colorScheme.primary,
+            ? theme.colorScheme.onSurface
+            : theme.colorScheme.primary,
         automaticallyImplyLeading: false,
         title: null,
         actions: [],
@@ -47,7 +49,7 @@ class WhiteBackgroundScreenRadiusedForLoginAndSignupForms
                   topRight: Radius.circular(35),
                   topLeft: Radius.circular(35),
                 ),
-                color: Theme.of(context).colorScheme.onPrimary,
+                color: theme.colorScheme.onPrimary,
               ),
               child: childWidget,
             ),

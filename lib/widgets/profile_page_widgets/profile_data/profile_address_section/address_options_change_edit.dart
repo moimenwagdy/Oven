@@ -34,16 +34,15 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
               .managers
               .firstWhere((ele) => ele.id == currentManagerId)
               .address;
-    if (isManagerAddresss != null) {
-      print(" from editing manager address route $currentManagerId");
-    }
+    final theme = Theme.of(context);
+
     return Container(
       height: 80,
       width: double.infinity,
       padding: EdgeInsets.all(5),
       margin: EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.onPrimary,
+        color: theme.colorScheme.onPrimary,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -56,8 +55,8 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
             child: FormSubmitButtom(
               textChild: Text(
                 "Edit",
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onPrimary,
                   fontSize: 12,
                 ),
               ),
@@ -75,13 +74,6 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
                         : "false",
                   },
                 );
-                openMapPage(
-                  context,
-                  LatLng(
-                    currentbranchAddress.latitude,
-                    currentbranchAddress.longitude,
-                  ),
-                );
               },
             ),
           ),
@@ -92,8 +84,8 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
             child: FormSubmitButtom(
               textChild: Text(
                 "Change",
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onPrimary,
                   fontSize: 12,
                 ),
               ),
@@ -108,7 +100,6 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
                         : "false",
                   },
                 );
-                openMapPage(context, null);
               },
             ),
           ),
@@ -119,9 +110,11 @@ class AddressOptionsChangeEdit extends ConsumerWidget {
 }
 
 void openMapPage(BuildContext context, LatLng? currentbranchAddress) {
+  final theme = Theme.of(context);
+
   showGeneralDialog(
     context: context,
-    barrierColor: Theme.of(context).colorScheme.onPrimary,
+    barrierColor: theme.colorScheme.onPrimary,
     pageBuilder: (context, animation, secondaryAnimation) {
       return Column(
         children: [

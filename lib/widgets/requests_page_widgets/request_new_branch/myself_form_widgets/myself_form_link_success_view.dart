@@ -11,6 +11,8 @@ class MyselfFormLinkSuccessView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.all(24.0),
       child: Column(
@@ -19,10 +21,10 @@ class MyselfFormLinkSuccessView extends ConsumerWidget {
           Text(
             context.l10n.shareThisLinkWithWhom,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelLarge,
+            style: theme.textTheme.labelLarge,
           ),
           const SizedBox(height: 16),
-          SelectableText(link, style: Theme.of(context).textTheme.bodyMedium),
+          SelectableText(link, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 24),
           ElevatedButton.icon(
             icon: const Icon(Icons.share),

@@ -21,10 +21,10 @@ ThemeData buildTheme(ColorScheme colorScheme) {
     ),
     scrollbarTheme: ScrollbarThemeData(
       thumbVisibility: WidgetStateProperty.all(true),
-      trackVisibility: WidgetStateProperty.all(true),
-      mainAxisMargin: 8,
+      // trackVisibility: WidgetStateProperty.all(true),
+      mainAxisMargin: 15,
       minThumbLength: 200,
-      crossAxisMargin: 1,
+      // crossAxisMargin: 2,
       thumbColor: WidgetStateProperty.all(colorScheme.primary),
       // thickness: WidgetStateProperty.all(3),
       radius: const Radius.circular(16),

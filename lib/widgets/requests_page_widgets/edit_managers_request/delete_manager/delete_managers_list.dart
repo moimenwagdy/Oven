@@ -44,6 +44,8 @@ class _DeleteManagersListState extends ConsumerState<DeleteManagersList> {
     final managersAsync = ref.watch(branchManagersProvider(_scope));
     final deletedManagers = ref.watch(deletedManagersProvider);
     final myId = ref.watch(currentUserIdProvider);
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         RequestsPageHeader(
@@ -65,7 +67,7 @@ class _DeleteManagersListState extends ConsumerState<DeleteManagersList> {
               ? Center(
                   child: Text(
                     "No branch selected",
-                    style: Theme.of(context).textTheme.labelLarge,
+                    style: theme.textTheme.labelLarge,
                   ),
                 )
               : managersAsync.when(
@@ -82,7 +84,7 @@ class _DeleteManagersListState extends ConsumerState<DeleteManagersList> {
                       return Center(
                         child: Text(
                           "No other managers to delete",
-                          style: Theme.of(context).textTheme.labelLarge,
+                          style: theme.textTheme.labelLarge,
                         ),
                       );
                     }
@@ -171,8 +173,8 @@ class _DeleteManagersListState extends ConsumerState<DeleteManagersList> {
           child: FormSubmitButtom(
             textChild: Text(
               "Delete",
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
               ),
             ),
             onPressed: _selectedIds.isEmpty

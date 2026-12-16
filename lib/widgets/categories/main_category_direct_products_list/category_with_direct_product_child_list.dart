@@ -36,7 +36,7 @@ class CategoryWithDirectProductChildList extends ConsumerWidget {
             ScreenHeightsByPercentage.productsPageCategoriesSection *
             .02,
         children: [
-          for (final (i, entry) in chunk.indexed)
+          for (final (_, entry) in chunk.indexed)
             Container(
               padding: EdgeInsets.only(
                 left: 10,

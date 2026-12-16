@@ -16,6 +16,8 @@ class AccountPageWidgetChildContainerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -23,7 +25,7 @@ class AccountPageWidgetChildContainerItem extends StatelessWidget {
         margin: EdgeInsets.only(bottom: 10),
         height: context.isSmallDevice ? 50 : 60,
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onSurface.withValues(
+          color: theme.colorScheme.onSurface.withValues(
             alpha: context.isDarkMode ? .15 : .05,
           ),
           borderRadius: BorderRadius.circular(12),
@@ -37,11 +39,11 @@ class AccountPageWidgetChildContainerItem extends StatelessWidget {
                 Icon(
                   icon,
                   size: context.isSmallDevice ? 15 : 20,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: theme.colorScheme.primary,
                 ),
                 Text(
                   title!,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: theme.textTheme.bodyMedium?.copyWith(
                     fontSize: context.isSmallDevice ? 14 : 16,
                   ),
                 ),
@@ -51,7 +53,7 @@ class AccountPageWidgetChildContainerItem extends StatelessWidget {
               Icon(
                 Icons.arrow_forward_ios,
                 size: context.isSmallDevice ? 15 : 20,
-                color: Theme.of(context).colorScheme.primary,
+                color: theme.colorScheme.primary,
               ),
           ],
         ),

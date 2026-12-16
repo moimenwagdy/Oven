@@ -11,6 +11,7 @@ class ProductDetailsAddToCartButton extends ConsumerWidget {
   final String id;
   final TextEditingController controller;
   final bool allowAttachImage;
+  final String productImage;
 
   const ProductDetailsAddToCartButton({
     super.key,
@@ -19,6 +20,7 @@ class ProductDetailsAddToCartButton extends ConsumerWidget {
     required this.title,
     required this.controller,
     required this.allowAttachImage,
+    required this.productImage,
   });
 
   @override
@@ -60,10 +62,11 @@ class ProductDetailsAddToCartButton extends ConsumerWidget {
                 .addItem(
                   CartItem(
                     id: id,
-                    price: 14,
+                    price: price,
                     title: title,
                     quantity: 1,
                     allowAttachImage: allowAttachImage,
+                    productImage: productImage,
                   ),
                 ),
           },

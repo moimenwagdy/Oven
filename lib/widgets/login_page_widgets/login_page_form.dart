@@ -63,6 +63,8 @@ class _LoginPageFormState extends ConsumerState<LoginPageForm> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Form(
       key: _formKey,
       child: Column(
@@ -82,9 +84,7 @@ class _LoginPageFormState extends ConsumerState<LoginPageForm> {
                 children: [
                   Text(
                     isloading ? context.l10n.loading : context.l10n.login,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSecondary,
-                    ),
+                    style: TextStyle(color: theme.colorScheme.onSecondary),
                   ),
                   if (isloading) const SizedBox(width: 8),
                   if (isloading) const SmallSpinner(),
@@ -100,8 +100,8 @@ class _LoginPageFormState extends ConsumerState<LoginPageForm> {
                 ? null
                 : Text(
                     "Invalid email or password",
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.error,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.error,
                     ),
                   ),
           ),

@@ -30,6 +30,8 @@ class _CategoriesLoadingPlaceholderState
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return GridView.builder(
       key: const PageStorageKey("CategoriesGrid"),
       scrollDirection: Axis.horizontal,
@@ -51,10 +53,9 @@ class _CategoriesLoadingPlaceholderState
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      color: Theme.of(context).colorScheme.onSecondaryFixed
-                          .withValues(alpha: _animation.value),
-                      // color: Theme.of(context).colorScheme.onSecondaryFixed
-                      //     .withValues(alpha: _animation.value),
+                      color: theme.colorScheme.onSecondaryFixed.withValues(
+                        alpha: _animation.value,
+                      ),
                     ),
                   ),
                 ),
@@ -63,8 +64,9 @@ class _CategoriesLoadingPlaceholderState
                   height: 20,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: Theme.of(context).colorScheme.onSecondaryFixed
-                        .withValues(alpha: _animation.value),
+                    color: theme.colorScheme.onSecondaryFixed.withValues(
+                      alpha: _animation.value,
+                    ),
                   ),
                 ),
               ],

@@ -12,6 +12,8 @@ class LargeSquareNodisscountPrice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Transform.translate(
       offset: Offset(0, -8),
       child: Padding(
@@ -19,9 +21,9 @@ class LargeSquareNodisscountPrice extends StatelessWidget {
         child: Text(
           locale: Locale("ar"),
           "${price.toString()} ${context.l10n.le}",
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          style: theme.textTheme.labelLarge?.copyWith(
             fontSize: 12,
-            color: Theme.of(context).colorScheme.onSurface,
+            color: theme.colorScheme.onSurface,
           ),
         ),
       ),

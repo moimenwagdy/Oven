@@ -6,6 +6,8 @@ class CartNotLoggedinMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         Wrap(
@@ -13,8 +15,8 @@ class CartNotLoggedinMessage extends StatelessWidget {
           children: [
             Text(
               "Please ",
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
               ),
             ),
             GestureDetector(
@@ -24,15 +26,15 @@ class CartNotLoggedinMessage extends StatelessWidget {
               child: Text(
                 "Login",
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: theme.colorScheme.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
             Text(
               " to confirm order!",
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onSurface,
               ),
             ),
           ],

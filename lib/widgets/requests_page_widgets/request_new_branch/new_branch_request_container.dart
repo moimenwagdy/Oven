@@ -8,6 +8,8 @@ class NewBranchRequestContainer extends StatelessWidget {
   const NewBranchRequestContainer({super.key});
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -16,7 +18,7 @@ class NewBranchRequestContainer extends StatelessWidget {
             padding: const EdgeInsets.all(10.0),
             child: Text(
               context.l10n.newBranchMessage,
-              style: Theme.of(context).textTheme.labelLarge,
+              style: theme.textTheme.labelLarge,
             ),
           ),
           SizedBox(height: 50),
@@ -32,8 +34,8 @@ class NewBranchRequestContainer extends StatelessWidget {
                   },
                   textChild: Text(
                     context.l10n.mysef,
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onPrimary,
                     ),
                   ),
                 ),
@@ -47,8 +49,8 @@ class NewBranchRequestContainer extends StatelessWidget {
                   },
                   textChild: Text(
                     context.l10n.otherPerson,
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onPrimary,
                     ),
                   ),
                 ),

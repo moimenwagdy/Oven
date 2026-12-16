@@ -124,7 +124,7 @@ class OrganizationRepository {
 
   Future<TradeMark?> getTrademark(String id) async {
     // Simulates network time. Remove it if it gets in the way.
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    // await Future<void>.delayed(const Duration(milliseconds: 300));
     return _db.trademarks.where((t) => t.id == id).firstOrNull;
   }
 

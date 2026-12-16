@@ -7,12 +7,14 @@ class OrUseCredentials extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Text(
       type == "newMerchant"
           ? context.l10n.orUseEmail
           : context.l10n.orUseCredentials,
-      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-        color: Theme.of(context).colorScheme.onSurface,
+      style: theme.textTheme.titleSmall?.copyWith(
+        color: theme.colorScheme.onSurface,
       ),
     );
   }

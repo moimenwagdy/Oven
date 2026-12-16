@@ -22,6 +22,8 @@ class CustomItemsListWithHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final listIsEmpty = itemsList.isEmpty;
+    final theme = Theme.of(context);
+
     return Container(
       color: color,
       child: Column(
@@ -57,14 +59,11 @@ class CustomItemsListWithHeader extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        "No Items Added",
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
+                      Text("No Items Added", style: theme.textTheme.labelLarge),
                       GestureDetector(
                         child: Text(
                           "watch products and start love items",
-                          style: Theme.of(context).textTheme.bodySmall,
+                          style: theme.textTheme.bodySmall,
                         ),
                       ),
                     ],

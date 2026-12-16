@@ -33,7 +33,7 @@ final class RecentOrdersListProvider
   RecentOrdersList create() => RecentOrdersList();
 }
 
-String _$recentOrdersListHash() => r'9aac6d4180f037e5f9debd7af827adaeea2fc63b';
+String _$recentOrdersListHash() => r'7fb80be7eb1453a940d122cc4e8fade70d0b8eb9';
 
 abstract class _$RecentOrdersList extends $AsyncNotifier<List<OrderItem>> {
   FutureOr<List<OrderItem>> build();

@@ -32,7 +32,17 @@ class _BranchManagersOptionsContainerState
               },
               title: "Add new manager",
             ),
-
+            AccountPageWidgetChildContainerItem(
+              key: ValueKey("editManagerCredentials"),
+              icon: Icons.edit,
+              onTap: () {
+                context.go("/account/request/editManager");
+                setState(() {
+                  secondaryTitle = "edit manager";
+                });
+              },
+              title: "Edit manager",
+            ),
             AccountPageWidgetChildContainerItem(
               key: ValueKey("resetManagerCredentials"),
               icon: Icons.edit,
@@ -54,17 +64,6 @@ class _BranchManagersOptionsContainerState
                 });
               },
               title: "Delete manager",
-            ),
-            AccountPageWidgetChildContainerItem(
-              key: ValueKey("editManagerCredentials"),
-              icon: Icons.edit,
-              onTap: () {
-                context.go("/account/request/editManager");
-                setState(() {
-                  secondaryTitle = "edit manager";
-                });
-              },
-              title: "Edit manager",
             ),
           ],
         ),

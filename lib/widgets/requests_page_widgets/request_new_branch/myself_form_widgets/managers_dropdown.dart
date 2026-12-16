@@ -42,6 +42,7 @@ class _ManagersDropdownState extends ConsumerState<ManagersDropdown> {
             phone: session.phone,
           )
         : null;
+    final theme = Theme.of(context);
 
     return Scaffold(
       body: Padding(
@@ -55,10 +56,10 @@ class _ManagersDropdownState extends ConsumerState<ManagersDropdown> {
                 TextField(
                   controller: _searchController,
                   autofocus: true,
-                  style: Theme.of(context).textTheme.labelLarge,
+                  style: theme.textTheme.labelLarge,
                   decoration: InputDecoration(
                     hintText: "Search manager",
-                    hintStyle: Theme.of(context).textTheme.labelLarge,
+                    hintStyle: theme.textTheme.labelLarge,
                     suffixIcon: value.text.isNotEmpty
                         ? IconButton(
                             icon: const Icon(Icons.clear),
@@ -108,7 +109,7 @@ class _ManagersDropdownState extends ConsumerState<ManagersDropdown> {
                                   all.isEmpty
                                       ? "No managers yet"
                                       : "No manager match",
-                                  style: Theme.of(context).textTheme.labelLarge,
+                                  style: theme.textTheme.labelLarge,
                                 ),
                               ),
                             )
@@ -117,11 +118,11 @@ class _ManagersDropdownState extends ConsumerState<ManagersDropdown> {
                               ListTile(
                                 leading: Icon(
                                   Icons.person,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: theme.colorScheme.primary,
                                 ),
                                 title: Text(
                                   manager.name,
-                                  style: Theme.of(context).textTheme.labelLarge,
+                                  style: theme.textTheme.labelLarge,
                                 ),
                                 onTap: () {
                                   widget.managerController.text = manager.name;

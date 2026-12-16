@@ -33,6 +33,8 @@ class _MapPageState extends State<MapPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return SafeArea(
       child: Column(
         children: [
@@ -62,7 +64,7 @@ class _MapPageState extends State<MapPage> {
                   widget.isManager == true
                       ? "select your personal location on the map"
                       : "Select branch location on the map",
-                  style: Theme.of(context).textTheme.labelLarge,
+                  style: theme.textTheme.labelLarge,
                 ),
               ],
             ),
@@ -90,7 +92,7 @@ class _MapPageState extends State<MapPage> {
           if (widget.isManager == true)
             Text(
               "If you prefer to skip this step, you can set your location later when you're ready to place a personal order.",
-              style: Theme.of(context).textTheme.bodySmall,
+              style: theme.textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
         ],

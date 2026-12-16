@@ -7,9 +7,12 @@ class CartItemsTableHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-      color: Theme.of(context).colorScheme.secondary,
+      margin: EdgeInsets.only(top: 8),
+      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+      color: theme.colorScheme.secondary,
       child: Row(
         children: [
           SizedBox(width: 5),
@@ -18,19 +21,19 @@ class CartItemsTableHeader extends StatelessWidget {
             // width: (context.screenWidth - 26) * .305,
             child: Text(
               context.l10n.description,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 11 : 12,
               ),
             ),
           ),
           SizedBox(
-            width: (context.screenWidth - 26) * .16,
+            width: (context.screenWidth - 26) * .17,
             child: Text(
               textAlign: context.isArabic ? TextAlign.start : TextAlign.center,
               context.l10n.receiptUnitPrice,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 10 : 11,
               ),
             ),
@@ -41,8 +44,8 @@ class CartItemsTableHeader extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               context.l10n.receiptAmount,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 10 : 11,
               ),
             ),
@@ -52,8 +55,8 @@ class CartItemsTableHeader extends StatelessWidget {
               child: Text(
                 textAlign: TextAlign.center,
                 context.l10n.receiptQuantity,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onPrimary,
                   fontSize: context.isArabic ? 11 : 12,
                 ),
               ),

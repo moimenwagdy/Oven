@@ -12,6 +12,8 @@ class OtherPersonLinkGeneratorButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final linkState = ref.watch(generateOtherPersonLinkProvider);
+    final theme = Theme.of(context);
+
     return Column(
       spacing: 15,
       children: [
@@ -19,7 +21,7 @@ class OtherPersonLinkGeneratorButton extends ConsumerWidget {
           padding: const EdgeInsets.all(8.0),
           child: Text(
             context.l10n.shareThisLinkWithWhomAllDataEnter,
-            style: Theme.of(context).textTheme.labelLarge,
+            style: theme.textTheme.labelLarge,
             textAlign: TextAlign.center,
           ),
         ),
@@ -33,14 +35,12 @@ class OtherPersonLinkGeneratorButton extends ConsumerWidget {
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Theme.of(context).colorScheme.onPrimary,
+                      color: theme.colorScheme.onPrimary,
                     ),
                   )
                 : Text(
                     context.l10n.generateLink,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onPrimary,
-                    ),
+                    style: TextStyle(color: theme.colorScheme.onPrimary),
                   ),
             onPressed: linkState.value != null
                 ? null

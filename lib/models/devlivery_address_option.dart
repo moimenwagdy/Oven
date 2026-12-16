@@ -4,6 +4,11 @@
 class DeliveryAddressOption {
   final String id;
   final String label;
+  final String adress;
 
-  const DeliveryAddressOption({required this.id, required this.label});
+  const DeliveryAddressOption({
+    required this.id,
+    required this.label,
+    required this.adress,
+  });
 }

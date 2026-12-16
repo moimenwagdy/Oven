@@ -1,3 +1,7 @@
+import 'package:go_router/go_router.dart';
+import 'package:oven/providers/recent_orders_provider/order_edit_session_provider.dart';
+import 'package:oven/providers/recent_orders_provider/recent_orders_provider.dart';
+import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:oven/widgets/cart_page_widgets/cart_counts/cart_logged_user_address_partition.dart';
 import 'package:oven/widgets/cart_page_widgets/cart_counts/cart_not_loggedin_message.dart';
 import 'package:oven/widgets/cart_page_widgets/cart_counts/confirm_cart_button.dart';
@@ -7,6 +11,8 @@ import 'package:oven/providers/cart_provider/cart_notifier.dart';
 import 'package:oven/utils/helpers/localization_extension.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'package:oven/widgets/custom_widgets/custom_dialog_alert.dart';
+import 'package:oven/widgets/custom_widgets/custom_global_button.dart';
 
 class CartCounts extends ConsumerWidget {
   const CartCounts({super.key});
@@ -15,6 +21,9 @@ class CartCounts extends ConsumerWidget {
     final cartList = ref.watch(cartProvider).value ?? const [];
     final isLoggedIn = ref.watch(
       currentSessionProvider.select((session) => session != null),
+    );
+    final isEditing = ref.watch(
+      orderEditSessionProvider.select((s) => s.value != null),
     );
     final totalCost = cartList.fold<double>(
       0,
@@ -52,6 +61,46 @@ class CartCounts extends ConsumerWidget {
                 ),
                 SizedBox(height: 20),
                 ConfirmCartButton(),
+                if (isEditing)
+                  Container(
+                    width: context.screenWidth * .65,
+                    height: context.isSmallDevice ? 40 : 50,
+                    child: CustomGlobalButton(
+                      child: "Cancel Editing",
+                      onPressed: () async {
+                        if (isEditing) {
+                          await customDialogAlert(
+                            context: context,
+                            onCancel: () => context.pop(),
+                            onConfirm: () {
+                              final orderId = ref
+                                  .read(orderEditSessionProvider)
+                                  .value
+                                  ?.orderId;
+                              ref
+                                  .read(recentOrdersListProvider.notifier)
+                                  .updateOrderState(orderId!, "Preparing");
+                              ref.read(cartProvider.notifier).clearCart();
+                              ref
+                                  .read(orderEditSessionProvider.notifier)
+                                  .finish();
+                              context.go("/orders");
+
+                              context.pop();
+                              // context.go("/cart");
+                            },
+                            message: Text(
+                              context.isArabic
+                                  ? "هل انت متأكد ؟ إلغاء تعديل الاوردر ؟"
+                                  : "Cancel editing, are you sure?",
+                            ),
+                            confirmationMessage: "Yes",
+                            cancelationMessage: "No",
+                          );
+                        }
+                      },
+                    ),
+                  ),
               ],
             ),
           ),

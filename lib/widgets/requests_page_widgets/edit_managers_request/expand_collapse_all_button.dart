@@ -15,6 +15,8 @@ class ExpandCollapseAllButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -38,7 +40,7 @@ class ExpandCollapseAllButton extends ConsumerWidget {
                       child: Text(
                         title,
                         style: TextStyle(
-                          color: Theme.of(context).colorScheme.onPrimary,
+                          color: theme.colorScheme.onPrimary,
                           fontSize: 10,
                         ),
                       ),
@@ -46,7 +48,7 @@ class ExpandCollapseAllButton extends ConsumerWidget {
                     Icon(
                       // oneIsExpanded ? Icons.unfold_less :
                       Icons.unfold_more,
-                      color: Theme.of(context).colorScheme.onPrimary,
+                      color: theme.colorScheme.onPrimary,
                     ),
                   ],
                 ),

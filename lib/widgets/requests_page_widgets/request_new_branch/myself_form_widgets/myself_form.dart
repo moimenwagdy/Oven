@@ -50,7 +50,10 @@ class _MyselfFormState extends ConsumerState<MyselfForm> {
               child: Column(
                 spacing: 30,
                 children: [
-                  MyselfFormInputs(managerController: managerController),
+                  MyselfFormInputs(
+                    managerController: managerController,
+                    formKey: formKey,
+                  ),
                   MyselfFormSubmitButton(
                     managerController: managerController,
                     formKey: formKey,

@@ -10,23 +10,13 @@ import 'package:oven/widgets/custom_widgets/add_to_cart_buttons/quantity_field_a
 class CartItemTest extends ConsumerStatefulWidget {
   final TextEditingController controller;
   final TextEditingController commentController;
-  final int quantity;
-  final String description;
-  final double price;
-  final String id;
-  final String? comment;
-  final bool allowAttachImage;
+  final CartItem cartItem;
 
   const CartItemTest({
     super.key,
-    required this.quantity,
-    required this.description,
-    required this.price,
-    required this.id,
+    required this.cartItem,
     required this.controller,
     required this.commentController,
-    required this.comment,
-    required this.allowAttachImage,
   });
 
   @override
@@ -36,8 +26,8 @@ class CartItemTest extends ConsumerStatefulWidget {
 class _CartItemTestState extends ConsumerState<CartItemTest> {
   @override
   void initState() {
-    if (widget.comment != null) {
-      widget.commentController.text = widget.comment!;
+    if (widget.cartItem.comment != null) {
+      widget.commentController.text = widget.cartItem.comment!;
     }
     super.initState();
   }
@@ -46,13 +36,15 @@ class _CartItemTestState extends ConsumerState<CartItemTest> {
   Widget build(BuildContext context) {
     final currentItem = ref.watch(
       cartProvider.select(
-        (state) => state.value?.firstWhere((e) => e.id == widget.id),
+        (state) => state.value?.firstWhere((e) => e.id == widget.cartItem.id),
       ),
     );
-
+    print(widget.cartItem.image);
     widget.controller.text = currentItem!.quantity.toString();
-    final stringifiedPrice = widget.price.toStringAsFixed(1);
-    // final amount = (widget.price * widget.quantity).toStringAsFixed(1);
+    final stringifiedPrice = widget.cartItem.price.toStringAsFixed(1);
+    final amount = (widget.cartItem.price * widget.cartItem.quantity)
+        .toStringAsFixed(1);
+    final theme = Theme.of(context);
 
     return Container(
       margin: EdgeInsets.all(context.isSmallDevice ? 2.5 : 5),
@@ -60,7 +52,7 @@ class _CartItemTestState extends ConsumerState<CartItemTest> {
         horizontal: context.isSmallDevice ? 5 : 5,
         vertical: 5,
       ),
-      height: context.isSmallDevice ? 90 : 100,
+      height: context.isSmallDevice ? 95 : 105,
       decoration: BoxDecoration(),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -73,7 +65,8 @@ class _CartItemTestState extends ConsumerState<CartItemTest> {
                 child: ClipRRect(
                   borderRadius: BorderRadiusGeometry.circular(8),
                   child: Image.asset(
-                    "lib/assets/productsImages/CAT Vienna Bread.jpg",
+                    widget.cartItem.productImage,
+                    // "lib/assets/productsImages/CAT Vienna Bread.jpg",
                   ),
                 ),
               ),
@@ -86,12 +79,12 @@ class _CartItemTestState extends ConsumerState<CartItemTest> {
                   spacing: 5,
                   children: [
                     Text(
-                      widget.description,
+                      widget.cartItem.title,
                       style: context.isSmallDevice
                           ? Theme.of(
                               context,
                             ).textTheme.labelLarge?.copyWith(fontSize: 13)
-                          : Theme.of(context).textTheme.labelLarge,
+                          : theme.textTheme.labelLarge,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
                       textAlign: TextAlign.start,
@@ -114,30 +107,37 @@ class _CartItemTestState extends ConsumerState<CartItemTest> {
             ],
           ),
           Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.end,
             spacing: context.isSmallDevice ? 5 : 10,
             children: [
-              QuantityFieldAndIncreaseDecreaseCircleButtons(
-                key: const ValueKey("cart_quantity_controller"),
-                controller: widget.controller,
-                id: widget.id,
-                price: widget.price,
-                title: widget.description,
-                allowAttachImage: widget.allowAttachImage,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.end,
+                spacing: context.isSmallDevice ? 5 : 10,
+                children: [
+                  QuantityFieldAndIncreaseDecreaseCircleButtons(
+                    key: const ValueKey("cart_quantity_controller"),
+                    controller: widget.controller,
+                    id: widget.cartItem.id,
+                    price: widget.cartItem.price,
+                    title: widget.cartItem.title,
+                    allowAttachImage: widget.cartItem.allowAttachImage,
+                    productImage: widget.cartItem.productImage,
+                  ),
+                  CartItemBottomSectionOptionsButtons(
+                    id: widget.cartItem.id,
+                    commentController: widget.commentController,
+                    allowAttachImage: widget.cartItem.allowAttachImage,
+                  ),
+                ],
               ),
-              if (context.isSmallDevice)
-                CartItemBottomSectionOptionsButtons(
-                  id: widget.id,
-                  commentController: widget.commentController,
-                  allowAttachImage: widget.allowAttachImage,
+              Text(
+                "$amount EGP",
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
                 ),
-              if (!context.isSmallDevice)
-                CartItemBottomSectionOptionsButtons(
-                  id: widget.id,
-                  commentController: widget.commentController,
-                  allowAttachImage: widget.allowAttachImage,
-                ),
+              ),
             ],
           ),
         ],

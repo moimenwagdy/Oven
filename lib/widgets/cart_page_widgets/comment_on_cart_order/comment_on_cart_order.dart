@@ -7,6 +7,8 @@ class CommentOnCartOrder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         TextField(
@@ -17,10 +19,10 @@ class CommentOnCartOrder extends StatelessWidget {
             hintText: context.isArabic
                 ? "قم بإضافة التعليق هنا ..."
                 : 'Enter your comment here...',
-            hintStyle: Theme.of(context).textTheme.bodySmall,
+            hintStyle: theme.textTheme.bodySmall,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: theme.textTheme.bodyMedium,
         ),
       ],
     );

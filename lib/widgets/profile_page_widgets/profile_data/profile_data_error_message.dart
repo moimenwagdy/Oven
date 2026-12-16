@@ -6,10 +6,12 @@ class ProfileDataErrorMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Text(
       errorMessage,
-      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-        color: Theme.of(context).colorScheme.error,
+      style: theme.textTheme.labelSmall?.copyWith(
+        color: theme.colorScheme.error,
       ),
     );
   }

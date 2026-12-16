@@ -11,6 +11,7 @@ class QuantityFieldAndIncreaseDecreaseCircleButtons extends ConsumerWidget {
   final String title;
   final double price;
   final bool allowAttachImage;
+  final String productImage;
   const QuantityFieldAndIncreaseDecreaseCircleButtons({
     super.key,
     required this.controller,
@@ -18,6 +19,7 @@ class QuantityFieldAndIncreaseDecreaseCircleButtons extends ConsumerWidget {
     required this.price,
     required this.title,
     required this.allowAttachImage,
+    required this.productImage,
   });
 
   @override
@@ -44,7 +46,8 @@ class QuantityFieldAndIncreaseDecreaseCircleButtons extends ConsumerWidget {
             price: price,
             title: title,
             allowAttachImage: allowAttachImage,
-            id,
+            id: id,
+            productImage: productImage,
           ),
           QuantityTextField(
             controller: controller,
@@ -63,10 +66,11 @@ class QuantityFieldAndIncreaseDecreaseCircleButtons extends ConsumerWidget {
             controler: controller,
             isIncrement: true,
             editingEnd: () => {},
-            id,
+            id: id,
             price: price,
             title: title,
             allowAttachImage: allowAttachImage,
+            productImage: productImage,
           ),
         ],
       ),

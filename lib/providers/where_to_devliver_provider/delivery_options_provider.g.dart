@@ -8,6 +8,11 @@ part of 'delivery_options_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// "Home: 12 Street, ..." when the address has a label, otherwise just the address.
+// String _withLabel(AddressInfo a) {
+//   final text = _formatAddress(a);
+//   return a.label.isEmpty ? text : a.label;
+// }
 /// Every address the current user can deliver to.
 /// - No session: empty.
 /// - Personal user: their own address ('personal').
@@ -18,6 +23,11 @@ part of 'delivery_options_provider.dart';
 @ProviderFor(deliveryOptions)
 const deliveryOptionsProvider = DeliveryOptionsProvider._();
 
+/// "Home: 12 Street, ..." when the address has a label, otherwise just the address.
+// String _withLabel(AddressInfo a) {
+//   final text = _formatAddress(a);
+//   return a.label.isEmpty ? text : a.label;
+// }
 /// Every address the current user can deliver to.
 /// - No session: empty.
 /// - Personal user: their own address ('personal').
@@ -33,6 +43,11 @@ final class DeliveryOptionsProvider
           AsyncValue<List<DeliveryAddressOption>>
         >
     with $Provider<AsyncValue<List<DeliveryAddressOption>>> {
+  /// "Home: 12 Street, ..." when the address has a label, otherwise just the address.
+  // String _withLabel(AddressInfo a) {
+  //   final text = _formatAddress(a);
+  //   return a.label.isEmpty ? text : a.label;
+  // }
   /// Every address the current user can deliver to.
   /// - No session: empty.
   /// - Personal user: their own address ('personal').
@@ -74,7 +89,7 @@ final class DeliveryOptionsProvider
   }
 }
 
-String _$deliveryOptionsHash() => r'859cc4d99e978d857126c9cf70be5dc4ad54c186';
+String _$deliveryOptionsHash() => r'f58d3e8393bf44e089635f9923121deb64953d57';
 
 /// The option in effect: the user's pick if it still exists, otherwise
 /// the first option. Null when there is nothing to pick yet.

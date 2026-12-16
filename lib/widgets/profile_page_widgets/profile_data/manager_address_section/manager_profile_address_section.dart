@@ -22,7 +22,7 @@ class _ManagerProfileAddressSectionState
       children: [
         ProfilePageSection(
           sectionTitle: context.l10n.personalAddress,
-          sectionData: widget.managerAddress.label,
+          sectionData: widget.managerAddress.adress,
           branchID: widget.managerAddress.id,
           onClick: () {
             showModalBottomSheet(

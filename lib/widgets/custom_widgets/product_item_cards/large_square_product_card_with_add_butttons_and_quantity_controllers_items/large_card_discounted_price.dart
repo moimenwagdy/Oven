@@ -17,23 +17,12 @@ class LargeCardDiscountedPrice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final priceAfterDiscount = price - ((price * discount) / 100);
+    final theme = Theme.of(context);
 
     return Column(
       children: [
         if (discount > 0)
-          Container(
-            // color: Colors.green,
-            // decoration: BoxDecoration(
-            //   borderRadius: !context.isArabic
-            //       ? BorderRadius.only(
-            //           bottomRight: Radius.circular(8),
-            //           topLeft: Radius.circular(8),
-            //         )
-            //       : BorderRadius.only(
-            //           topRight: Radius.circular(8),
-            //           bottomLeft: Radius.circular(8),
-            //         ),
-            // ),
+          SizedBox(
             child: Column(
               children: [
                 Row(
@@ -44,7 +33,7 @@ class LargeCardDiscountedPrice extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onSurface,
+                        color: theme.colorScheme.onSurface,
                       ),
                     ),
                     Text(
@@ -65,7 +54,7 @@ class LargeCardDiscountedPrice extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         decoration: TextDecoration.lineThrough,
-                        color: Theme.of(context).colorScheme.error,
+                        color: theme.colorScheme.error,
                         fontWeight: FontWeight.bold,
                         decorationThickness: 2,
                         decorationColor: Colors.red,

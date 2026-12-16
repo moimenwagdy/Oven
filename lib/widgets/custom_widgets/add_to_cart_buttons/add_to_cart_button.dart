@@ -14,11 +14,12 @@ class AddToCartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSpecialStyle = specialStyle == true;
+    final theme = Theme.of(context);
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.symmetric(horizontal: 12),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        overlayColor: Theme.of(context).colorScheme.onPrimary,
+        backgroundColor: theme.colorScheme.primary,
+        overlayColor: theme.colorScheme.onPrimary,
         shape: RoundedRectangleBorder(
           borderRadius: isSpecialStyle
               ? BorderRadius.only(

@@ -20,6 +20,7 @@ class ProductItemDataAndButton extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Expanded(
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 5),
@@ -36,7 +37,7 @@ class ProductItemDataAndButton extends StatelessWidget {
                     },
                     child: Text(
                       productItem.title,
-                      style: Theme.of(context).textTheme.labelLarge,
+                      style: theme.textTheme.labelLarge,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -69,7 +70,7 @@ class ProductItemDataAndButton extends StatelessWidget {
                             productItem.description,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
-                            style: Theme.of(context).textTheme.labelSmall,
+                            style: theme.textTheme.labelSmall,
                           ),
                         ),
                       ),
@@ -86,8 +87,8 @@ class ProductItemDataAndButton extends StatelessWidget {
                     if (productItem.discount == null)
                       Text(
                         "${productItem.price} ${context.l10n.le}",
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.primary,
                         ),
                       ),
                     if (productItem.discount != null)
@@ -167,7 +168,7 @@ class ProductItemDataAndButton extends StatelessWidget {
 //                   },
 //                   child: Text(
 //                     title,
-//                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
+//                     style: theme.textTheme.titleLarge?.copyWith(
 //                       fontSize: 12,
 //                       fontWeight: FontWeight.bold,
 //                     ),
@@ -192,7 +193,7 @@ class ProductItemDataAndButton extends StatelessWidget {
 //                             description,
 //                             overflow: TextOverflow.ellipsis,
 //                             maxLines: 2,
-//                             style: Theme.of(context).textTheme.labelSmall,
+//                             style: theme.textTheme.labelSmall,
 //                           ),
 //                         ),
 //                       ),
@@ -228,7 +229,7 @@ class ProductItemDataAndButton extends StatelessWidget {
 //               children: [
 //                 Text(
 //                   "$price ${context.l10n.le}",
-//                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
+//                   style: theme.textTheme.titleLarge?.copyWith(
 //                     fontSize: 10,
 //                     fontWeight: FontWeight.bold,
 //                   ),

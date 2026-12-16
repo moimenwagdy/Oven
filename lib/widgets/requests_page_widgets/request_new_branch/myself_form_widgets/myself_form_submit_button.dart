@@ -37,6 +37,8 @@ class MyselfFormSubmitButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final linkState = ref.watch(submitMyselfFormProvider);
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         SizedBox(
@@ -50,9 +52,9 @@ class MyselfFormSubmitButton extends ConsumerWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : Text(
-                    "Ok",
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onPrimary,
+                    "Submit",
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onPrimary,
                     ),
                   ),
             onPressed: linkState.isLoading ? null : () => _handleSubmit(ref),

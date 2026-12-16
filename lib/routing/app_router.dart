@@ -24,6 +24,7 @@ import 'package:oven/pages/signup_pages/internal_signup_pages/business/signup_th
 import 'package:oven/pages/signup_pages/internal_signup_pages/personal/personal_signup_first_page.dart';
 import 'package:oven/pages/signup_pages/internal_signup_pages/personal/personal_signup_second_page.dart';
 import 'package:oven/pages/update_page.dart';
+import 'package:oven/utils/helpers/scroll_reset_branch_container.dart';
 import 'package:oven/widgets/custom_widgets/spinner.dart';
 import 'package:oven/widgets/layout_wrapper/layout_wrapper.dart';
 import 'package:oven/widgets/profile_page_widgets/profile_data/profile_address_section/edit_profile_address_widgets/edit_profile_address_form.dart';
@@ -54,10 +55,16 @@ GoRouter appRouter(String initialLocation) => GoRouter(
         return NoTransitionPage(child: UpdatePage());
       },
     ),
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       key: _shellNavigatorKey,
       builder: (context, state, navigationShell) {
         return LayoutWrapper(shell: navigationShell, child: navigationShell);
+      },
+      navigatorContainerBuilder: (context, navigationShell, children) {
+        return ScrollResetBranchContainer(
+          currentIndex: navigationShell.currentIndex,
+          children: children,
+        );
       },
       branches: [
         StatefulShellBranch(
@@ -85,6 +92,7 @@ GoRouter appRouter(String initialLocation) => GoRouter(
                   },
                 ),
                 GoRoute(
+                  name: "productDetails",
                   path: ":productId",
                   pageBuilder: (context, state) {
                     final productId = state.pathParameters['productId']!;
@@ -101,7 +109,9 @@ GoRouter appRouter(String initialLocation) => GoRouter(
           routes: [
             GoRoute(
               path: '/orders',
-              builder: (context, state) => const OrdersPage(),
+              builder: (context, state) {
+                return const OrdersPage();
+              },
             ),
           ],
         ),
@@ -166,17 +176,17 @@ GoRouter appRouter(String initialLocation) => GoRouter(
                           path: "mySelf",
                           pageBuilder: (context, state) =>
                               NoTransitionPage(child: MyselfForm()),
-                          routes: [
-                            GoRoute(
-                              path: "mySelfNextStep",
-                              name: "mySelfAddressInfo",
-                              pageBuilder: (context, state) {
-                                return NoTransitionPage(
-                                  child: MyselfFormLocationAdressInputs(),
-                                );
-                              },
-                            ),
-                          ],
+                          // routes: [
+                          //   GoRoute(
+                          //     path: "mySelfNextStep",
+                          //     name: "mySelfAddressInfo",
+                          //     pageBuilder: (context, state) {
+                          //       return NoTransitionPage(
+                          //         child: MyselfFormLocationAdressInputs(),
+                          //       );
+                          //     },
+                          //   ),
+                          // ],
                         ),
                         GoRoute(
                           path: "otherPerson",

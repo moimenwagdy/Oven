@@ -7,7 +7,9 @@ class NotLoggedInCard extends StatelessWidget {
   const NotLoggedInCard({super.key, this.extendHeight = false});
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
+    final theme = Theme.of(context);
+
+    final primaryColor = theme.colorScheme.primary;
     return Container(
       width: context.screenWidth * .95,
       constraints: BoxConstraints(maxHeight: extendHeight == false ? 150 : 300),
@@ -48,7 +50,7 @@ class NotLoggedInCard extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () => context.push('/'), // adjust to your route
                 style: ElevatedButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  foregroundColor: theme.colorScheme.onPrimary,
                   backgroundColor: primaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),

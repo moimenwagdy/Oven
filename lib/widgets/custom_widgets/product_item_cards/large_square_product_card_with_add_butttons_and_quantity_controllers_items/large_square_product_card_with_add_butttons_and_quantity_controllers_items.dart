@@ -125,7 +125,7 @@ class _LargeSquareProductCardWithAddButttonsAndQuantityControllersItemsState
                     productItem: item,
                     controller: controller,
                     activefavoriteStyle: widget.activefavoriteStyle,
-                    sepecialStyle: widget.sepcialStyle,
+                    // sepecialStyle: widget.sepcialStyle,
                   );
                 },
               ),

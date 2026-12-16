@@ -34,8 +34,10 @@ class _FieldOfDropdownListsState extends State<FieldOfDropdownLists> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return TextFormField(
-      style: Theme.of(context).textTheme.labelLarge,
+      style: theme.textTheme.labelLarge,
       controller: widget.controller,
       focusNode: widget.focusNode,
       decoration: InputDecoration(
@@ -72,11 +74,11 @@ class _FieldOfDropdownListsState extends State<FieldOfDropdownLists> {
               ),
           ],
         ),
-        labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .5),
+        labelStyle: theme.textTheme.titleSmall?.copyWith(
+          color: theme.colorScheme.onSurface.withValues(alpha: .5),
         ),
-        floatingLabelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: Theme.of(context).colorScheme.secondary,
+        floatingLabelStyle: theme.textTheme.bodyMedium?.copyWith(
+          color: theme.colorScheme.secondary,
         ),
         border: OutlineInputBorder(
           borderSide: BorderSide(color: primary),

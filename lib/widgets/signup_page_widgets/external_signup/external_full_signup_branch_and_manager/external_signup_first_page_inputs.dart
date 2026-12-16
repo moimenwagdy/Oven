@@ -55,6 +55,8 @@ class _ExternalSignupFirstPageInputsState
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(businessSignupProvider.notifier);
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         CustomSignupLoginInputAndLabel(
@@ -108,11 +110,11 @@ class _ExternalSignupFirstPageInputsState
             Container(
               height: 4,
               width: context.screenWidth * .8,
-              color: Theme.of(context).colorScheme.primary,
+              color: theme.colorScheme.primary,
             ),
             Container(
               margin: EdgeInsets.symmetric(vertical: 10),
-              color: Theme.of(context).colorScheme.onPrimary,
+              color: theme.colorScheme.onPrimary,
               padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               child: Text("Business Information"),
             ),

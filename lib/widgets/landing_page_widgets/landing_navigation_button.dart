@@ -15,6 +15,8 @@ class LandingNavigathionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Builder(
       builder: (context) {
         return OutlinedButton(
@@ -23,8 +25,8 @@ class LandingNavigathionButton extends StatelessWidget {
               context.isSmallDevice ? 300 : 345,
               context.isSmallDevice ? 48 : 60,
             ),
-            backgroundColor: Theme.of(context).colorScheme.onPrimary,
-            side: BorderSide(color: Theme.of(context).colorScheme.primary),
+            backgroundColor: theme.colorScheme.onPrimary,
+            side: BorderSide(color: theme.colorScheme.primary),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
             ),
@@ -32,29 +34,11 @@ class LandingNavigathionButton extends StatelessWidget {
           onPressed: () => context.push(destination),
           child: Text(
             child,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: theme.colorScheme.primary,
             ),
           ),
         );
-
-        ////////////////////  first viwe three buttons with different colors /////////////////////////
-        ///
-        ///
-        ///
-        // OutlinedButton(
-        //   style: OutlinedButton.styleFrom(
-        //     minimumSize: Size(double.infinity, 60.h),
-        //     backgroundColor: color,
-        //     foregroundColor: Theme.of(context).colorScheme.onSecondary,
-        //     side: BorderSide(color: Theme.of(context).colorScheme.primary),
-        //     shape: RoundedRectangleBorder(
-        //       borderRadius: BorderRadius.circular(24),
-        //     ),
-        //   ),
-        //   onPressed: () => context.push(destination),
-        //   child: Text(child, style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Theme.of(context).colorScheme.onSecondary)),
-        // );
       },
     );
   }

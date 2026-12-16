@@ -14,14 +14,15 @@ class CategoriesFilterContainer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     final isNotEmpty = ref.watch(mainCategoryFilterProvider).isNotEmpty;
+    final theme = Theme.of(context);
+
     return Container(
       height:
           context.screenHeight *
           ScreenHeightsByPercentage.productsPageCategoriesSection *
           .12,
-      // margin: const EdgeInsets.only(bottom: 5, top: 5, right: 7.5, left: 7.5),
       color: isNotEmpty
-          ? Theme.of(context).colorScheme.primary.withValues(alpha: .08)
+          ? theme.colorScheme.primary.withValues(alpha: .08)
           : Colors.transparent,
       child: Row(
         children: [
@@ -43,7 +44,7 @@ class CategoriesFilterContainer extends ConsumerWidget {
               child: FormSubmitButtom(
                 textChild: Text(
                   context.l10n.clear,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     color: Colors.white,
                     fontSize: 12,
                   ),

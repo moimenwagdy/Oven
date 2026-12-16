@@ -9,11 +9,13 @@ import 'package:oven/utils/helpers/localization_extension.dart';
 import 'package:oven/utils/helpers/validators.dart';
 import 'package:oven/widgets/custom_widgets/custom_signup_login_input_and_label.dart';
 import 'package:oven/widgets/custom_widgets/forms_custom_widgets/custom_form_submit_button.dart';
+import 'package:oven/widgets/profile_page_widgets/profile_data/profile_address_section/address_options_change_edit.dart';
 
 class EditProfileAddressForm extends ConsumerStatefulWidget {
   final String targetId;
   final bool isManagerAddress;
   final bool? edit;
+
   const EditProfileAddressForm({
     super.key,
     required this.targetId,
@@ -68,6 +70,7 @@ class _EditProfileAddressFormState
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(editAddressFormProvider.notifier);
+
     return Container(
       margin: const EdgeInsets.only(top: 25),
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -79,6 +82,20 @@ class _EditProfileAddressFormState
                 key: formKey,
                 child: Column(
                   children: [
+                    SizedBox(
+                      height: 50,
+                      width: double.infinity,
+                      child: FormSubmitButtom(
+                        textChild: Text(
+                          "Select location",
+                          style: TextStyle(color: onPrimary),
+                        ),
+                        onPressed: () {
+                          openMapPage(context, null);
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 25),
                     CustomSignupLoginInputAndLabel(
                       controller: cityController,
                       label: context.l10n.city,

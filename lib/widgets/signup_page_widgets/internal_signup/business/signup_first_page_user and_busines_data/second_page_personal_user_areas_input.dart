@@ -29,6 +29,8 @@ class SecondPagePersonalUserAreasInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 10,
@@ -38,13 +40,10 @@ class SecondPagePersonalUserAreasInput extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                context.l10n.area,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
+              Text(context.l10n.area, style: theme.textTheme.labelLarge),
               Text(
                 context.l10n.allowedAreas,
-                style: Theme.of(context).textTheme.labelSmall,
+                style: theme.textTheme.labelSmall,
               ),
             ],
           ),
@@ -60,7 +59,7 @@ class SecondPagePersonalUserAreasInput extends StatelessWidget {
               // errorStyle: TextStyle(height: 1.2),
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: theme.colorScheme.primary,
                   width: 1,
                 ),
                 borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -71,20 +70,17 @@ class SecondPagePersonalUserAreasInput extends StatelessWidget {
               labelText: context.l10n.selectArea,
               counterText: "",
 
-              labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+              labelStyle: theme.textTheme.titleSmall?.copyWith(
                 color: Theme.of(
                   context,
                 ).colorScheme.onSurface.withValues(alpha: .5),
               ),
-              floatingLabelStyle: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(
-                    fontSize: 16.h,
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+              floatingLabelStyle: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 16.h,
+                color: theme.colorScheme.secondary,
+              ),
               border: OutlineInputBorder(
-                borderSide: BorderSide(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                borderSide: BorderSide(color: theme.colorScheme.primary),
                 borderRadius: BorderRadius.all(Radius.circular(10)),
               ),
               focusedBorder: const OutlineInputBorder(

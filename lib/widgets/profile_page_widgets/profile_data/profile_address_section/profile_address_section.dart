@@ -20,7 +20,7 @@ class _ProfileAddressSectionState extends State<ProfileAddressSection> {
       children: [
         ProfilePageSection(
           sectionTitle: context.l10n.address,
-          sectionData: widget.branch.label,
+          sectionData: widget.branch.adress,
           branchID: widget.branch.id,
           onClick: () {
             showModalBottomSheet(

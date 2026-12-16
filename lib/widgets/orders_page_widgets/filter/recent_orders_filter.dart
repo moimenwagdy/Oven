@@ -11,8 +11,10 @@ class RecentOrdersFilter extends ConsumerWidget {
   const RecentOrdersFilter({super.key});
   @override
   Widget build(BuildContext context, ref) {
-    final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-      color: Theme.of(context).colorScheme.onSurface,
+    final theme = Theme.of(context);
+
+    final textStyle = theme.textTheme.labelLarge?.copyWith(
+      color: theme.colorScheme.onSurface,
       fontSize: 13,
     );
     final selectedValue = ref.watch(ordersFilterProvider);
@@ -72,12 +74,12 @@ class RecentOrdersFilter extends ConsumerWidget {
                     Text(
                       selectedValue ?? context.l10n.filter,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      style: theme.textTheme.labelLarge?.copyWith(
                         color: disabled
                             ? Colors.grey
                             : selectedValue == null
-                            ? Theme.of(context).colorScheme.onSurface
-                            : Theme.of(context).colorScheme.primary,
+                            ? theme.colorScheme.onSurface
+                            : theme.colorScheme.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -87,7 +89,7 @@ class RecentOrdersFilter extends ConsumerWidget {
                       size: 20,
                       color: disabled
                           ? Colors.grey
-                          : Theme.of(context).colorScheme.onSurface,
+                          : theme.colorScheme.onSurface,
                     ),
                   ],
                 ),
@@ -97,9 +99,7 @@ class RecentOrdersFilter extends ConsumerWidget {
                 maxHeight: 200,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  border: BoxBorder.all(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
+                  border: BoxBorder.all(color: theme.colorScheme.primary),
                 ),
                 elevation: 2,
                 offset: const Offset(0, -5),
@@ -117,7 +117,7 @@ class RecentOrdersFilter extends ConsumerWidget {
             width: 20,
             height: 20,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.onSecondaryFixed,
+              color: theme.colorScheme.onSecondaryFixed,
               borderRadius: BorderRadius.circular(50),
             ),
             child: GestureDetector(
@@ -150,14 +150,14 @@ final List<String> items = ['Delivered', 'Preparing', 'Cancelled', "Scheduled"];
 
 //   @override
 //   Widget build(BuildContext context) {
-//     final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-//       color: Theme.of(context).colorScheme.onSurface,
+//     final textStyle = theme.textTheme.labelLarge?.copyWith(
+//       color: theme.colorScheme.onSurface,
 //     );
 //     return Container(
 //       width: 120,
 //       decoration: BoxDecoration(
 //         borderRadius: BorderRadius.circular(12),
-//         border: Border.all(color: Theme.of(context).colorScheme.primary),
+//         border: Border.all(color: theme.colorScheme.primary),
 //       ),
 //       child: Center(
 //         child: DropdownMenu<String>(
@@ -175,8 +175,8 @@ final List<String> items = ['Delivered', 'Preparing', 'Cancelled', "Scheduled"];
 //               left: 0,
 //               right: 0,
 //             ),
-//             hintStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
-//               color: Theme.of(context).colorScheme.onSurface,
+//             hintStyle: theme.textTheme.labelLarge?.copyWith(
+//               color: theme.colorScheme.onSurface,
 //             ),
 //           ),
 //           textStyle: textStyle,

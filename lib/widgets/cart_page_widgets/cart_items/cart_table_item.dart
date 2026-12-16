@@ -15,6 +15,8 @@ class CartTableItem extends ConsumerStatefulWidget {
   final String? comment;
   final bool allowAttachImage;
 
+  final String productImage;
+
   const CartTableItem({
     super.key,
     required this.quantity,
@@ -25,6 +27,8 @@ class CartTableItem extends ConsumerStatefulWidget {
     required this.commentController,
     required this.comment,
     required this.allowAttachImage,
+
+    required this.productImage,
   });
 
   @override
@@ -51,15 +55,17 @@ class _CartTableItemState extends ConsumerState<CartTableItem> {
     widget.controller.text = currentItem!.quantity.toString();
     final stringifiedPrice = widget.price.toStringAsFixed(1);
     final amount = (widget.price * widget.quantity).toStringAsFixed(1);
+    final theme = Theme.of(context);
 
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 5),
+      padding: EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
         border: BoxBorder.symmetric(
           horizontal: BorderSide(color: Colors.black.withValues(alpha: .05)),
         ),
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
             margin: EdgeInsets.symmetric(vertical: 5),
@@ -67,77 +73,96 @@ class _CartTableItemState extends ConsumerState<CartTableItem> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 35),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(width: 5),
-                  SizedBox(
-                    width: (context.screenWidth - 26) * .34,
-                    child: Text(
-                      widget.description,
-                      softWrap: true,
-                      overflow: TextOverflow.visible,
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 12,
+                  Row(
+                    children: [
+                      const SizedBox(width: 5),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: 37,
+                          maxHeight: 37,
+                          maxWidth: (context.screenWidth - 26) * .34,
+                          minWidth: (context.screenWidth - 26) * .34,
+                        ),
+
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.description,
+                              softWrap: true,
+                              overflow: TextOverflow.visible,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    width: (context.screenWidth - 26) * .16,
-                    child: Wrap(
-                      textDirection: TextDirection.ltr,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      alignment: WrapAlignment.center,
-                      children: [
-                        Text(
-                          stringifiedPrice,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
+                      SizedBox(
+                        width: (context.screenWidth - 26) * .17,
+                        child: Wrap(
+                          textDirection: TextDirection.ltr,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            Text(
+                              stringifiedPrice,
+                              style: theme.textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  SizedBox(
-                    width: (context.screenWidth - 26) * .16,
-                    child: Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      alignment: WrapAlignment.center,
-                      textDirection: TextDirection.ltr,
-                      children: [
-                        Text(
-                          amount,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
+                      ),
+                      const SizedBox(width: 5),
+                      SizedBox(
+                        width: (context.screenWidth - 26) * .16,
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          alignment: WrapAlignment.center,
+                          textDirection: TextDirection.ltr,
+                          children: [
+                            Text(
+                              amount,
+                              style: theme.textTheme.titleMedium?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: QuantityFieldAndIncreaseDecreaseCircleButtons(
-                      key: const ValueKey("cart_quantity_controller"),
-                      controller: widget.controller,
-                      id: widget.id,
-                      price: widget.price,
-                      title: widget.description,
-                      allowAttachImage: widget.allowAttachImage,
-                    ),
+                  Column(
+                    spacing: 5,
+                    children: [
+                      QuantityFieldAndIncreaseDecreaseCircleButtons(
+                        key: const ValueKey("cart_quantity_controller"),
+                        controller: widget.controller,
+                        id: widget.id,
+                        price: widget.price,
+                        title: widget.description,
+                        allowAttachImage: widget.allowAttachImage,
+                        productImage: widget.productImage,
+                      ),
+                      CartItemBottomSectionOptionsButtons(
+                        id: widget.id,
+                        commentController: widget.commentController,
+                        allowAttachImage: widget.allowAttachImage,
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-          ),
-          CartItemBottomSectionOptionsButtons(
-            id: widget.id,
-            commentController: widget.commentController,
-            allowAttachImage: widget.allowAttachImage,
           ),
         ],
       ),

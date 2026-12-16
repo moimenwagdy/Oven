@@ -16,14 +16,16 @@ class ProductDetailsHeaderData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Column(
       children: [
         SizedBox(height: 20),
         Text(
           productTitle,
           style: context.isSmallDevice
-              ? Theme.of(context).textTheme.displayMedium
-              : Theme.of(context).textTheme.displayLarge,
+              ? theme.textTheme.displayMedium
+              : theme.textTheme.displayLarge,
           textAlign: TextAlign.center,
         ),
         SizedBox(height: 20),
@@ -39,7 +41,7 @@ class ProductDetailsHeaderData extends StatelessWidget {
           child: Text(
             productDescription,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            style: theme.textTheme.titleMedium?.copyWith(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: .5),

@@ -12,9 +12,9 @@ class CyrcleIncreaseDecreaseQuantityButton extends ConsumerWidget {
   final String title;
   final double price;
   final bool allowAttachImage;
+  final String productImage;
 
-  const CyrcleIncreaseDecreaseQuantityButton(
-    this.id, {
+  const CyrcleIncreaseDecreaseQuantityButton({
     super.key,
     required this.icon,
     required this.controler,
@@ -23,6 +23,8 @@ class CyrcleIncreaseDecreaseQuantityButton extends ConsumerWidget {
     required this.price,
     required this.title,
     required this.allowAttachImage,
+    required this.productImage,
+    required this.id,
   });
 
   void _updateQuantity(WidgetRef ref) {
@@ -35,6 +37,7 @@ class CyrcleIncreaseDecreaseQuantityButton extends ConsumerWidget {
           title: title,
           price: price,
           allowAttachImage: allowAttachImage,
+          productImage: productImage,
         ),
       );
     } else {
@@ -54,10 +57,7 @@ class CyrcleIncreaseDecreaseQuantityButton extends ConsumerWidget {
           child: Container(
             width: 20,
             height: 20,
-            decoration: BoxDecoration(
-              // color: Theme.of(context).colorScheme.primary,
-              borderRadius: BorderRadius.circular(100),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(100)),
             child: Icon(
               icon,
               fontWeight: FontWeight.w900,

@@ -42,38 +42,28 @@ class AccountPageItems extends ConsumerWidget {
                         title: context.l10n.profile,
                         onTap: () => context.push("/account/profile"),
                       ),
+
                     if (isLoggedIn && !isPersonal)
                       AccountPageWidgetChildContainerItem(
                         key: ValueKey("request"),
                         icon: Icons.request_page,
                         onTap: () => context.push("/account/request"),
-                        title: context.l10n.request,
+                        title: "Administrator",
                       ),
+                    AccountPageWidgetChildContainerItem(
+                      key: ValueKey("requestNewBranch"),
+                      icon: Icons.request_page,
+                      onTap: () {
+                        context.push("/account/request/newBranch");
+                      },
+                      title: context.l10n.requestNewBranch,
+                    ),
                     AccountPageWidgetChildContainerItem(
                       key: ValueKey("/account/about"),
                       icon: Icons.email_outlined,
                       title: context.l10n.about,
                       onTap: () => context.push("/account/about"),
                     ),
-
-                    // AccountPageWidgetChildContainerItem(
-                    //   key: ValueKey("external manager"),
-                    //   icon: Icons.offline_bolt,
-                    //   onTap: () => context.push("/external/NM-1515"),
-                    //   title: "External manager",
-                    // ),
-                    // AccountPageWidgetChildContainerItem(
-                    //   key: ValueKey("external2"),
-                    //   icon: Icons.offline_bolt,
-                    //   onTap: () => context.push("/external/NB-1515"),
-                    //   title: "External branch and manager",
-                    // ),
-                    // AccountPageWidgetChildContainerItem(
-                    //   key: ValueKey("exit"),
-                    //   icon: Icons.home,
-                    //   onTap: () => context.push("/"),
-                    //   title: context.l10n.landing,
-                    // ),
                     if (isLoggedIn)
                       AccountPageWidgetChildContainerItem(
                         key: ValueKey("logOut"),

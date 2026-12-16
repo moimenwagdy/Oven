@@ -17,7 +17,7 @@ class ProfilePageSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(branchID);
+    final theme = Theme.of(context);
     return FractionallySizedBox(
       widthFactor: 1,
       child: Container(
@@ -25,7 +25,7 @@ class ProfilePageSection extends StatelessWidget {
         margin: EdgeInsets.all(5),
         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onSecondaryFixed,
+          color: theme.colorScheme.onSecondaryFixed,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
@@ -54,7 +54,7 @@ class ProfilePageSection extends StatelessWidget {
                 maxLines: 2,
                 sectionData,
                 textAlign: TextAlign.end,
-                style: Theme.of(context).textTheme.labelSmall,
+                style: theme.textTheme.labelSmall,
               ),
             ),
             Spacer(),
@@ -66,7 +66,7 @@ class ProfilePageSection extends StatelessWidget {
                 icon: Icon(
                   Icons.edit,
                   size: 15,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: theme.colorScheme.primary,
                 ),
               ),
             ),

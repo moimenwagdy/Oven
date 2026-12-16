@@ -10,6 +10,7 @@ class LandingLanguageToggler extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bool isArabic =
         ref.read(appLocaleProvider).value?.languageCode == "ar";
+    final theme = Theme.of(context);
 
     return Align(
       alignment: isArabic ? Alignment.topRight : Alignment.topLeft,
@@ -33,7 +34,7 @@ class LandingLanguageToggler extends ConsumerWidget {
               borderRadius: BorderRadius.circular(100),
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(
+                  color: theme.colorScheme.onSurface.withValues(
                     alpha: context.isDarkMode ? 0.8 : 0.4,
                   ),
                   blurStyle: BlurStyle.outer,
@@ -45,8 +46,8 @@ class LandingLanguageToggler extends ConsumerWidget {
               key: ValueKey(isArabic),
               isArabic ? "En" : "عربى",
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Theme.of(context).colorScheme.primary,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),
             ),

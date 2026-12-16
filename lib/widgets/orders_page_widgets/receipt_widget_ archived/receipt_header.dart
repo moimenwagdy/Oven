@@ -7,9 +7,11 @@ class ReceiptHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 5, vertical: 5),
-      color: Theme.of(context).colorScheme.primary,
+      color: theme.colorScheme.primary,
       child: Row(
         children: [
           SizedBox(
@@ -17,8 +19,8 @@ class ReceiptHeader extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               context.l10n.receiptQuantity,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 12 : 14,
               ),
             ),
@@ -28,8 +30,8 @@ class ReceiptHeader extends StatelessWidget {
             width: (context.screenWidth - 26) * .45,
             child: Text(
               context.l10n.description,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 12 : 14,
               ),
             ),
@@ -37,10 +39,10 @@ class ReceiptHeader extends StatelessWidget {
           SizedBox(
             width: (context.screenWidth - 26) * .22,
             child: Text(
-              textAlign: context.isArabic? TextAlign.start : TextAlign.center,
+              textAlign: context.isArabic ? TextAlign.start : TextAlign.center,
               context.l10n.receiptUnitPrice,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 12 : 14,
               ),
             ),
@@ -50,8 +52,8 @@ class ReceiptHeader extends StatelessWidget {
             child: Text(
               textAlign: TextAlign.center,
               context.l10n.receiptAmount,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.onPrimary,
                 fontSize: context.isArabic ? 12 : 14,
               ),
             ),

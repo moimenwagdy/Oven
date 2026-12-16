@@ -41,7 +41,7 @@ final class EditAddressFormProvider
   }
 }
 
-String _$editAddressFormHash() => r'f957249a25ca041b051966f767c13656038de871';
+String _$editAddressFormHash() => r'e6a6ad5539dd9ba6e96bec408e28747e08c3cb4b';
 
 abstract class _$EditAddressForm
     extends $Notifier<EditBusinessAddressFormState> {

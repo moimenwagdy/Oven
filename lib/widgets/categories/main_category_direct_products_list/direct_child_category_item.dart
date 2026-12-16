@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:oven/pages/products_page.dart';
 import 'package:oven/utils/constants/percentages_of_screen_heights.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 
@@ -21,6 +20,7 @@ class DirectChildCategoryItem extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -39,9 +39,7 @@ class DirectChildCategoryItem extends StatelessWidget {
                     ScreenHeightsByPercentage.productsPageCategoriesSection) *
                 .06,
             decoration: BoxDecoration(
-              color: isSelectedCategory
-                  ? Theme.of(context).colorScheme.primary
-                  : null,
+              color: isSelectedCategory ? theme.colorScheme.primary : null,
               borderRadius: BorderRadius.circular(2),
             ),
 
@@ -52,10 +50,10 @@ class DirectChildCategoryItem extends StatelessWidget {
                   textAlign: TextAlign.center,
                   title,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     color: isSelectedCategory
-                        ? Theme.of(context).colorScheme.onPrimary
-                        : Theme.of(context).colorScheme.primary,
+                        ? theme.colorScheme.onPrimary
+                        : theme.colorScheme.primary,
                     fontSize: 12,
                   ),
                 ),
@@ -75,7 +73,7 @@ class DirectChildCategoryItem extends StatelessWidget {
                 .16,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(6),
-              color: Theme.of(context).colorScheme.primary.withValues(
+              color: theme.colorScheme.primary.withValues(
                 alpha: context.isDarkMode ? .1 : .2,
               ),
             ),

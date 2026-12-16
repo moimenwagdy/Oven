@@ -17,6 +17,8 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Form(
       child: Container(
         margin: EdgeInsets.all(5),
@@ -28,7 +30,7 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
             Expanded(
               child: TextFormField(
                 controller: controller,
-                style: Theme.of(context).textTheme.labelLarge,
+                style: theme.textTheme.labelLarge,
                 decoration: InputDecoration(
                   suffix: Container(
                     width: 35,
@@ -36,7 +38,7 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
                     padding: EdgeInsets.zero,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
-                      color: Theme.of(context).colorScheme.surface,
+                      color: theme.colorScheme.surface,
                     ),
                     child: IconButton(
                       color: Colors.green,
@@ -54,7 +56,7 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderSide: BorderSide(
-                      color: Theme.of(context).colorScheme.primary,
+                      color: theme.colorScheme.primary,
                       width: 1,
                     ),
                     borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -65,16 +67,14 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
                   helperStyle: TextStyle(color: Colors.transparent),
 
                   /// PLACEHOLDER COLOR
-                  labelStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  labelStyle: theme.textTheme.titleSmall?.copyWith(
                     color: Theme.of(
                       context,
                     ).colorScheme.onSurface.withValues(alpha: .5),
                   ),
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
+                    borderSide: BorderSide(color: theme.colorScheme.primary),
                     borderRadius: BorderRadius.all(Radius.circular(10)),
                   ),
                   focusedBorder: const OutlineInputBorder(
@@ -89,17 +89,17 @@ class ProfilePageSingleFieldEditForm extends StatelessWidget {
               width: context.isSmallDevice ? 35 : 40,
               height: context.isSmallDevice ? 35 : 40,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
+                color: theme.colorScheme.primary,
                 borderRadius: BorderRadius.circular(50),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
                 icon: Icon(
                   Icons.undo,
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: theme.colorScheme.onPrimary,
                   size: 16,
                 ),
-                color: Theme.of(context).colorScheme.onPrimary,
+                color: theme.colorScheme.onPrimary,
                 onPressed: onCancel,
               ),
             ),

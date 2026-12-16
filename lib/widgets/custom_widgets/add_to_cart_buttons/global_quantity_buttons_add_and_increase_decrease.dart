@@ -34,6 +34,7 @@ class GlobalQuantityButtonsAddAndIncreaseDecrease extends ConsumerWidget {
             price: 0,
             quantity: 0,
             allowAttachImage: false,
+            productImage: "",
           ),
         );
         return item.quantity;
@@ -78,6 +79,7 @@ class GlobalQuantityButtonsAddAndIncreaseDecrease extends ConsumerWidget {
                       price: productItem.price,
                       quantity: int.parse(controller.text),
                       allowAttachImage: productItem.enabledImageAttachment,
+                      productImage: productItem.thumbnail ?? "",
                     ),
                   );
 
@@ -105,6 +107,7 @@ class GlobalQuantityButtonsAddAndIncreaseDecrease extends ConsumerWidget {
           id: productItem.id,
           price: productItem.price,
           title: productItem.title,
+          productImage: productItem.thumbnail ?? "",
         ),
       ),
     );

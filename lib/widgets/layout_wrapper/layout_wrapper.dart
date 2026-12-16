@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:oven/providers/recent_orders_provider/order_edit_session_provider.dart';
 import 'package:oven/routing/root_back_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:oven/providers/pop_provider/pop_provider.dart';
 import 'package:oven/utils/constants/percentages_of_screen_heights.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:oven/widgets/layout_wrapper/back_arrow_app_bar.dart';
+import 'package:oven/widgets/layout_wrapper/edit_order_app_bar.dart';
 import 'package:oven/widgets/layout_wrapper/layout_bottom_navbar.dart';
 import 'package:oven/widgets/layout_wrapper/main_app_bar.dart';
 
@@ -22,6 +24,9 @@ class LayoutWrapper extends ConsumerWidget {
       shell.goBranch(index, initialLocation: true);
     }
 
+    final isEditing = ref.watch(
+      orderEditSessionProvider.select((s) => s.value != null),
+    );
     final hideAppBar = [
       "/account/profile",
       "/account/about",
@@ -50,8 +55,16 @@ class LayoutWrapper extends ConsumerWidget {
       "/account/request/editManager",
       "/account/request/newBranch/mySelf/mySelfNextStep",
     ].contains(location);
+    final showCart = ['/cart'].contains(location);
+    final segments = GoRouterState.of(context).uri.pathSegments;
+    final isProductDetails =
+        segments.length == 2 && segments.first == 'products';
+
+    final smallerMainAppBar = showCart || isProductDetails;
     return Scaffold(
-      appBar: hideAppBar
+      appBar: isEditing
+          ? EditOrderAppBar()
+          : hideAppBar
           ? showBackArrowAppBar
                 ? PreferredSize(
                     preferredSize: Size.fromHeight(
@@ -63,8 +76,12 @@ class LayoutWrapper extends ConsumerWidget {
                 : null
           : PreferredSize(
               preferredSize: Size.fromHeight(
-                context.screenHeight *
-                    ScreenHeightsByPercentage.fullHeightAppbar,
+                !smallerMainAppBar
+                    ? context.screenHeight *
+                              ScreenHeightsByPercentage.fullHeightAppbar +
+                          10
+                    : context.screenHeight *
+                          ScreenHeightsByPercentage.backArrowHeightAppbar,
               ),
               child: MainAppBar(shell: shell),
             ),

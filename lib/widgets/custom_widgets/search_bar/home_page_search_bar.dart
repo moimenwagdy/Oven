@@ -26,7 +26,7 @@ class HomePageSearchBar extends StatelessWidget {
         surfaceTintColor: WidgetStatePropertyAll(Colors.transparent),
         focusNode: AlwaysDisabledFocusNode(),
         autoFocus: false,
-        backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+        backgroundColor: WidgetStatePropertyAll(Colors.white),
         elevation: WidgetStateProperty.all(0),
         onChanged: null,
         leading: Icon(Icons.search, color: primary),

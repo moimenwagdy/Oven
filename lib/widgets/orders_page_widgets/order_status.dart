@@ -19,11 +19,15 @@ class OrderStatus extends StatelessWidget {
       case "Scheduled":
         color = Colors.purple.withValues(alpha: .2);
         break;
+      case "Editing":
+        color = Colors.yellow.withValues(alpha: .2);
+        break;
       default:
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      height: 20,
+      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2.5),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.only(

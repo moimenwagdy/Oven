@@ -25,10 +25,10 @@ String _formatAddress(AddressInfo a) {
 }
 
 /// "Home: 12 Street, ..." when the address has a label, otherwise just the address.
-String _withLabel(AddressInfo a) {
-  final text = _formatAddress(a);
-  return a.label.isEmpty ? text : a.label;
-}
+// String _withLabel(AddressInfo a) {
+//   final text = _formatAddress(a);
+//   return a.label.isEmpty ? text : a.label;
+// }
 
 /// Every address the current user can deliver to.
 /// - No session: empty.
@@ -48,18 +48,27 @@ AsyncValue<List<DeliveryAddressOption>> deliveryOptions(Ref ref) {
       final text = _formatAddress(address);
       return AsyncData([
         if (text.trim().isNotEmpty)
-          DeliveryAddressOption(id: 'personal', label: _withLabel(address)),
+          DeliveryAddressOption(
+            id: 'personal',
+            label: "Home",
+            adress: _formatAddress(address),
+          ),
       ]);
 
     case ManagerSession(:final personalLocation):
       return ref.watch(accessibleBranchesProvider).whenData((branches) {
         return [
           for (final b in branches)
-            DeliveryAddressOption(id: 'branch:${b.id}', label: b.name),
+            DeliveryAddressOption(
+              id: 'branch:${b.id}',
+              label: b.name,
+              adress: _formatAddress(b.location.address),
+            ),
           if (personalLocation != null)
             DeliveryAddressOption(
               id: 'owner',
-              label: _withLabel(personalLocation.address),
+              label: "Home",
+              adress: _formatAddress(personalLocation.address),
             ),
         ];
       });

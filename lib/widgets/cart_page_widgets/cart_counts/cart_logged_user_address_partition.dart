@@ -11,6 +11,8 @@ class CartLoggedUserAddressPartition extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+
     final selected = ref.watch(effectiveDeliveryOptionProvider);
     final isManager = ref.watch(
       currentSessionProvider.select((session) => session is ManagerSession),
@@ -21,11 +23,7 @@ class CartLoggedUserAddressPartition extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.location_pin,
-            color: Theme.of(context).colorScheme.primary,
-            size: 18,
-          ),
+          Icon(Icons.location_pin, color: theme.colorScheme.primary, size: 18),
           const SizedBox(width: 5),
           // Null while a manager's branches are still loading.
           Expanded(child: Text(selected?.label ?? context.l10n.whereToDeliver)),
@@ -37,8 +35,8 @@ class CartLoggedUserAddressPartition extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 2.5),
                 child: Text(
                   "Change",
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.primary,
                   ),
                 ),
               ),

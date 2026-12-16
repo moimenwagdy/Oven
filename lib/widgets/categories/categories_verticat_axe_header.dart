@@ -12,6 +12,7 @@ class CategoriesMainCategoryVerticaltAxeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       // color: Colors.green,
       width: context.isSmallDevice ? 103 : 113,
@@ -23,10 +24,10 @@ class CategoriesMainCategoryVerticaltAxeHeader extends StatelessWidget {
         child: Text(
           title,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 12,
-            color: Theme.of(context).colorScheme.primary,
+            color: theme.colorScheme.primary,
           ),
         ),
       ),

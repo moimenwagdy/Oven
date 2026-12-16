@@ -8,19 +8,18 @@ import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 class LayoutBottomNavbar extends ConsumerWidget {
   final ValueChanged<int> onDestinationSelected;
 
-  const LayoutBottomNavbar({
-    super.key,
-    required this.onDestinationSelected,
-  });
+  const LayoutBottomNavbar({super.key, required this.onDestinationSelected});
 
   @override
   Widget build(BuildContext context, ref) {
     final index = ref.watch(navigationIndexProvider);
+    final theme = Theme.of(context);
+
     return NavigationBar(
       labelTextStyle: WidgetStatePropertyAll(TextStyle(fontSize: 10.h)),
       destinations: destinations(context),
       selectedIndex: index,
-      backgroundColor: Theme.of(context).colorScheme.onPrimary,
+      backgroundColor: theme.colorScheme.onPrimary,
       onDestinationSelected: onDestinationSelected,
       indicatorColor: Colors.transparent,
       shadowColor: Colors.transparent,

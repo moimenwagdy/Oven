@@ -4,11 +4,11 @@ import 'package:oven/utils/helpers/localization_extension.dart';
 import 'package:oven/utils/helpers/screen_dimensions_extensions.dart';
 import 'package:oven/widgets/custom_widgets/forms_custom_widgets/custom_form_submit_button.dart';
 
-class RecentOrderDateInformation extends StatelessWidget {
+class RecentOrderDateDeliveryInformationButton extends StatelessWidget {
   final DateTime date;
   final DateTime deliveryDate;
   final String status;
-  const RecentOrderDateInformation({
+  const RecentOrderDateDeliveryInformationButton({
     super.key,
     required this.date,
     required this.deliveryDate,
@@ -34,6 +34,7 @@ class RecentOrderDateInformation extends StatelessWidget {
       default:
         buttonTextChild = context.l10n.trackOrder;
     }
+    final theme = Theme.of(context);
 
     return SizedBox(
       width: context.isSmallDevice ? 130 : 150,
@@ -54,7 +55,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 "${context.l10n.orderDate}:",
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: theme.textTheme.bodySmall,
                               ),
                             ],
                           ),
@@ -63,7 +64,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 orderPlacedDate,
-                                style: Theme.of(context).textTheme.labelLarge,
+                                style: theme.textTheme.labelLarge,
                               ),
                             ],
                           ),
@@ -72,7 +73,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 "${context.l10n.orderDeliveryEstimatedDate}:",
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: theme.textTheme.bodySmall,
                               ),
                             ],
                           ),
@@ -81,7 +82,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 orderEstinatedDeleveryDate,
-                                style: Theme.of(context).textTheme.labelLarge,
+                                style: theme.textTheme.labelLarge,
                               ),
                             ],
                           ),
@@ -90,7 +91,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 "${context.l10n.orderDeliveryDate}:",
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: theme.textTheme.bodySmall,
                               ),
                             ],
                           ),
@@ -99,7 +100,7 @@ class RecentOrderDateInformation extends StatelessWidget {
                             children: [
                               Text(
                                 context.l10n.dateWillAppearHere,
-                                style: Theme.of(context).textTheme.labelLarge,
+                                style: theme.textTheme.labelLarge,
                               ),
                             ],
                           ),
@@ -112,7 +113,7 @@ class RecentOrderDateInformation extends StatelessWidget {
         textChild: Text(
           buttonTextChild,
           style: TextStyle(
-            color: Theme.of(context).colorScheme.onPrimary,
+            color: theme.colorScheme.onPrimary,
             fontSize: context.isSmallDevice ? 12 : 14,
           ),
         ),

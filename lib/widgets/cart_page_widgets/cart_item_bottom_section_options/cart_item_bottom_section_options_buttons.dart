@@ -21,74 +21,59 @@ class CartItemBottomSectionOptionsButtons extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    return Transform.translate(
-      offset: Offset(0, -1),
-      child: Container(
-        padding: EdgeInsets.all(5),
-        margin: EdgeInsets.only(bottom: 5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: BoxBorder.fromLTRB(
-            left: BorderSide(color: Colors.black.withValues(alpha: .05)),
-            right: BorderSide(color: Colors.black.withValues(alpha: .05)),
-            bottom: BorderSide(color: Colors.black.withValues(alpha: .05)),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.max,
+      spacing: context.isSmallDevice ? 5 : 8,
+      children: [
+        SizedBox(
+          width: context.isSmallDevice ? 30 : 35,
+          height: 20,
+          child: FormSubmitButtom(
+            onPressed: () async {
+              await customDialogAlert(
+                context: context,
+                onCancel: () {
+                  context.pop(false);
+                },
+                onConfirm: () {
+                  ref.read(cartProvider.notifier).removeItem(id);
+                  context.pop();
+                },
+                message: Text("Are you sure you want to remove this item?"),
+                cancelationMessage: "Cancel",
+                confirmationMessage: "Confirm",
+              );
+            },
+            textChild: Icon(Icons.delete, color: Colors.white),
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          spacing: context.isSmallDevice ? 5 : 8,
-          children: [
-            SizedBox(
-              width: context.isSmallDevice ? 30 : 35,
-              height: 20,
-              child: FormSubmitButtom(
-                onPressed: () async {
-                  await customDialogAlert(
-                    context: context,
-                    onCancel: () {
-                      context.pop(false);
-                    },
-                    onConfirm: () {
-                      ref.read(cartProvider.notifier).removeItem(id);
-                      context.pop();
-                    },
-                    message: Text("Are you sure you want to remove this item?"),
-                    cancelationMessage: "Cancel",
-                    confirmationMessage: "Confirm",
-                  );
+        SizedBox(
+          width: context.isSmallDevice ? 30 : 35,
+          height: 20,
+          child: FormSubmitButtom(
+            onPressed: () {
+              customDialogAlert(
+                context: context,
+                onCancel: () {
+                  context.pop();
                 },
-                textChild: Icon(Icons.delete, color: Colors.white),
-              ),
-            ),
-            SizedBox(
-              width: context.isSmallDevice ? 30 : 35,
-              height: 20,
-              child: FormSubmitButtom(
-                onPressed: () {
-                  customDialogAlert(
-                    context: context,
-                    onCancel: () {
-                      context.pop();
-                    },
-                    onConfirm: () {
-                      ref
-                          .read(cartProvider.notifier)
-                          .addItemComment(id, commentController.text);
-                      context.pop();
-                    },
-                    message: CommentOnCartOrder(controller: commentController),
-                    cancelationMessage: "Cancel",
-                    confirmationMessage: "Confirm",
-                  );
+                onConfirm: () {
+                  ref
+                      .read(cartProvider.notifier)
+                      .addItemComment(id, commentController.text);
+                  context.pop();
                 },
-                textChild: Icon(Icons.comment, color: Colors.white),
-              ),
-            ),
-            if (allowAttachImage) ImagePickerButton(id: id),
-          ],
+                message: CommentOnCartOrder(controller: commentController),
+                cancelationMessage: "Cancel",
+                confirmationMessage: "Confirm",
+              );
+            },
+            textChild: Icon(Icons.comment, color: Colors.white),
+          ),
         ),
-      ),
+        if (allowAttachImage) ImagePickerButton(id: id),
+      ],
     );
   }
 }

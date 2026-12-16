@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:oven/providers/cart_provider/cart_notifier.dart';
-import 'package:oven/widgets/orders_page_widgets/recent_orders_items.dart';
+import 'package:oven/models/order_item.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 part 'recent_orders_provider.g.dart';
@@ -64,6 +64,20 @@ class RecentOrdersList extends _$RecentOrdersList {
 
     final newList = [...current];
     newList[index] = updatedOrder; // replace — no reordering
+
+    state = AsyncData(newList);
+    await _saveToStorage(newList);
+  }
+
+  Future<void> replaceOrder(OrderItem orderItem) async {
+    final current = state.value;
+    if (current == null) return;
+
+    final index = current.indexWhere((o) => o.id == orderItem.id);
+    if (index < 0) return;
+
+    final newList = [...current];
+    newList[index] = orderItem; // replace — no reordering
 
     state = AsyncData(newList);
     await _saveToStorage(newList);
