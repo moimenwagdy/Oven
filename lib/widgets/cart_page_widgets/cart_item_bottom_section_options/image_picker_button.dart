@@ -59,9 +59,7 @@ class ImagePickerButton extends ConsumerWidget {
             context.pop();
           },
           onCancel: () {
-            if (selectedImage != null) {
-              ref.read(cartProvider.notifier).addItemImage(id, null);
-            }
+            ref.read(cartProvider.notifier).addItemImage(id, null);
             context.pop();
           },
           message: ConstrainedBox(
